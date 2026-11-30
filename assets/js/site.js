@@ -35,6 +35,7 @@ const I = {
   printer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/><path d="M18 12h.01"/></svg>',
   gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.4 4.6 2.4 7.6 6 9-3.6 1.4-5.6 4.4-6 9-.4-4.6-2.4-7.6-6-9 3.6-1.4 5.6-4.4 6-9z"/></svg>',
+  shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="18" rx="2"/><path d="M9 4V2.5h6V4"/><path d="m9 13 2 2 4-4"/></svg>',
   palette: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2a2 2 0 0 0-1.5 3.3A1.6 1.6 0 0 1 12 22z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10.5" cy="7" r="1.2"/><circle cx="15.5" cy="7.5" r="1.2"/></svg>',
 };
 window.ICONS = I;
@@ -53,8 +54,9 @@ const darkTop = document.body.classList.contains('dark-top');
 
 function header() {
   const links = NAV.map(n => n.mega
-    ? `<li><button aria-haspopup="true" ${['design', 'print', 'growth', 'kids'].includes(page) ? 'aria-current="page"' : ''}>Services ${I.chev}</button>
+    ? `<li><button aria-haspopup="true" ${['design', 'print', 'growth', 'kids', 'bsetup'].includes(page) ? 'aria-current="page"' : ''}>Services ${I.chev}</button>
         <div class="mega" role="menu">
+          <a class="mega-wide" href="business-setup"><span class="ic">${I.shield}</span><span><strong>Business Setup <em class="new-tag">New</em></strong><small>Registrations, GST, FSSAI and licences, coordinated in one place</small></span></a>
           <a href="design.html"><span class="ic">${I.pen}</span><span><strong>Design Studio</strong><small>Branding, websites, apps, social & packaging design</small></span></a>
           <a href="print.html"><span class="ic gold">${I.printer}</span><span><strong>Print & Merch</strong><small>Visiting cards, apparel, packaging, signage, delivered</small></span></a>
           <a href="growth.html"><span class="ic">${I.spark}</span><span><strong>Growth Plans</strong><small>Monthly posts, reels, shoots & ads to grow your business</small></span></a>
@@ -76,6 +78,7 @@ function header() {
     <div class="drawer-top"><a href="index.html" class="brand">${logoSVG()}</a><button class="drawer-close" aria-label="Close menu">✕</button></div>
     <nav>
       <a href="index.html">Home</a>
+      <a href="business-setup">Business Setup <small>NEW</small></a>
       <a href="design.html">Design Studio</a>
       <a href="print.html">Print & Merch</a>
       <a href="growth.html">Growth Plans</a>
@@ -106,7 +109,7 @@ function footer() {
           </div>
         </div>
         <div><h5>Services</h5><ul>
-          <li><a href="design.html#branding">Branding & Identity</a></li><li><a href="design.html#website">Website Design</a></li>
+          <li><a href="business-setup">Business Setup</a></li><li><a href="design.html#branding">Branding & Identity</a></li><li><a href="design.html#website">Website Design</a></li>
           <li><a href="design.html#app">Mobile App Design</a></li><li><a href="design.html#social">Social Media Design</a></li>
           <li><a href="print.html">Print & Merch</a></li><li><a href="growth.html">Growth Plans</a></li><li><a href="kids.html">Avora Kids</a></li></ul></div>
         <div><h5>Company</h5><ul>
@@ -121,12 +124,13 @@ function footer() {
         </div>
       </div>
       <div class="giant" aria-hidden="true">avora brands</div>
+      <p class="foot-note">Business Setup services are administrative assistance and coordination only. Avora Brands is not a firm of Chartered Accountants, Company Secretaries or advocates, and is not a government agency. Regulated work is done by independent qualified professionals who invoice clients directly.</p>
       <div class="foot-bottom"><span>© 2026 Avora Brands. All rights reserved.</span><span>Made with <span style="color:#E2475B" aria-label="love">♥</span> in Bengaluru &amp; Madanapalle</span></div>
     </div>
   </footer>
   <div class="fabs" aria-label="Contact us">
     <a class="fab fab-call" href="tel:+${SITE.phoneRaw}" aria-label="Call us"><span class="fab-tip">Call us</span>${I.phone}</a>
-    <a class="fab fab-wa" href="${wa('Hi Avora Brands! I have a question.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span class="fab-tip">WhatsApp</span>${I.wa}</a>
+    <a class="fab fab-wa" href="${wa(page === 'bsetup' ? "Hi Avora, I'd like help with business registration." : 'Hi Avora Brands! I have a question.')}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><span class="fab-tip">WhatsApp</span>${I.wa}</a>
   </div>`;
 }
 
@@ -232,6 +236,12 @@ window.sendEmail = async fields => {
 };
 const safe = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+/* ---------- checkbox groups where at least one choice is required (Business Setup form) ---------- */
+$$('[data-need-one]').forEach(g => {
+  const boxes = $$('input[type=checkbox]', g);
+  const sync = () => { const any = boxes.some(b => b.checked); boxes.forEach(b => { b.required = !any; b.setCustomValidity(any ? '' : 'Please choose at least one service.'); }); };
+  boxes.forEach(b => b.addEventListener('change', sync)); sync();
+});
 /* ---------- quote forms: one click emails the enquiry and opens WhatsApp with the same message ---------- */
 $$('form[data-wa]').forEach(f => f.addEventListener('submit', async e => {
   e.preventDefault();
