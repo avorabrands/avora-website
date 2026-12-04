@@ -152,7 +152,7 @@
   "rewrites": [
     {
       "source": "/verify/:id",
-      "destination": "/verify.html"
+      "destination": "/verify"
     }
   ]
 }
