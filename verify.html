@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verify a Certificate | Avora Brands</title>
+<meta name="description" content="Verify an Avora Brands internship certificate. Enter the certificate ID or scan the QR code on the certificate to confirm it is genuine.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Avora Brands">
+<meta property="og:title" content="Verify a Certificate | Avora Brands">
+<meta property="og:url" content="https://www.avorabrands.in/verify">
+<meta property="og:image" content="https://www.avorabrands.in/images/share-avora.jpg">
+<meta name="theme-color" content="#061226">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .vf-form{display:flex;gap:10px;margin-top:30px;max-width:560px;flex-wrap:wrap}
+  .vf-form input{flex:1 1 240px;min-width:0;padding:15px 18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:600 16px/1 Inter,sans-serif;letter-spacing:.02em}
+  .vf-form input::placeholder{color:#8993AD;font-weight:500}
+  .vf-form input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(14,134,220,.2)}
+  .vf-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
+  .vf-card{border-radius:24px;padding:34px;background:#fff;border:1px solid rgba(10,35,68,.1);box-shadow:0 24px 60px -30px rgba(10,35,68,.35)}
+  .vf-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+  .vf-badge.ok{background:#E3F6EA;color:#13703A}
+  .vf-badge.no{background:#FDE8EB;color:#B3263A}
+  .vf-badge svg{width:18px;height:18px}
+  .vf-name{font:800 clamp(28px,4vw,40px)/1.1 Manrope,sans-serif;color:var(--navy-950);margin:18px 0 6px}
+  .vf-sub{color:#5B6478;font-size:16px}
+  .vf-dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:26px;padding-top:24px;border-top:1px solid rgba(10,35,68,.1)}
+  .vf-dl dt{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep)}
+  .vf-dl dd{margin:4px 0 0;font-weight:600;color:var(--navy-950)}
+  .vf-dl .full{grid-column:1/3}
+  .vf-sign{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid rgba(10,35,68,.1);font-size:14px;color:#5B6478}
+  .vf-sign b{display:block;color:var(--navy-950);font-size:15px}
+  .vf-img{border-radius:18px;overflow:hidden;border:1px solid rgba(10,35,68,.12);box-shadow:0 24px 60px -30px rgba(10,35,68,.4);background:#fff}
+  .vf-img img{display:block;width:100%;height:auto}
+  .vf-note{margin-top:16px;font-size:14px;color:#5B6478}
+  .vf-empty p{color:#5B6478;margin-top:10px}
+  @media (max-width:900px){.vf-wrap{grid-template-columns:1fr}.vf-dl{grid-template-columns:1fr}.vf-dl .full{grid-column:auto}}
+</style>
+</head>
+<body data-page="verify" class="dark-top">
+<div data-header></div>
+<main>
+  <section class="page-hero">
+    <div class="stars"></div>
+    <div class="container on-dark">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="careers.html">Careers</a><span>/</span><span>Verify certificate</span></nav>
+      <span class="chip reveal"><span class="dot"></span> Certificate verification</span>
+      <h1 class="h1 reveal" style="--d:.1s">Verify an Avora <span class="serif gold-text">certificate.</span></h1>
+      <p class="lead reveal" style="--d:.2s;max-width:620px">Every Avora Brands internship certificate carries a unique ID and a QR code. Enter the ID below, or scan the QR code, to confirm the certificate is genuine.</p>
+      <form class="vf-form reveal" id="vf" style="--d:.3s" autocomplete="off">
+        <input id="vf-id" type="text" placeholder="e.g. AVORA-BA-2026-001" aria-label="Certificate ID" required>
+        <button class="btn btn--gold" type="submit">Verify</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="section" id="result" hidden>
+    <div class="container" id="vf-out"></div>
+  </section>
+</main>
+<div data-footer></div>
+
+<script src="assets/js/data.js"></script>
+<script>
+(() => {
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => String(s || '').trim().toUpperCase().replace(/\s+/g, '');
+  const find = id => (window.CERTIFICATES || []).find(c => [c.id, ...(c.aliases || [])].map(norm).includes(norm(id)));
+  const out = document.getElementById('vf-out'), sec = document.getElementById('result'), input = document.getElementById('vf-id');
+  const okIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  const noIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+
+  function show(id) {
+    if (!id) { sec.hidden = true; return; }
+    const c = find(id);
+    sec.hidden = false;
+    if (!c) {
+      out.innerHTML = `<div class="vf-card vf-empty" style="max-width:640px"><span class="vf-badge no">${noIc} Not found</span>
+        <h2 class="h3" style="margin-top:16px">We couldn't find “${esc(id)}”.</h2>
+        <p>Check the ID printed under the QR code on the certificate and try again. If it still doesn't match, email <a href="mailto:${SITE.email}">${SITE.email}</a> and we'll confirm it for you.</p></div>`;
+    } else {
+      out.innerHTML = `<div class="vf-wrap">
+        <div class="vf-card"><span class="vf-badge ok">${okIc} Verified, issued by Avora Brands</span>
+          <h2 class="vf-name">${esc(c.name)}</h2>
+          <p class="vf-sub">${esc(c.role)} · ${esc(c.institution)}</p>
+          <dl class="vf-dl">
+            <div><dt>Certificate ID</dt><dd>${esc(c.id)}</dd></div>
+            <div><dt>Date of issue</dt><dd>${esc(c.issued)}</dd></div>
+            <div class="full"><dt>Internship duration</dt><dd>${esc(c.from)} – ${esc(c.to)}</dd></div>
+            <div class="full"><dt>Focus</dt><dd>${esc(c.focus)}</dd></div>
+          </dl>
+          <div class="vf-sign">${c.signatories.map(s => `<div><b>${esc(s.name)}</b>${esc(s.title)}</div>`).join('')}</div>
+        </div>
+        <div><div class="vf-img"><img src="${esc(c.image)}" alt="Internship certificate of ${esc(c.name)}" loading="lazy"></div>
+          <p class="vf-note">Compare the certificate you were given with the one above. They should match exactly.</p></div>
+      </div>`;
+    }
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  // /verify/AB-BA-001 (QR code link) or /verify?id=AVORA-BA-2026-001
+  const fromPath = decodeURIComponent((location.pathname.match(/\/verify\/([^/]+)\/?$/) || [])[1] || '');
+  const initial = fromPath || new URLSearchParams(location.search).get('id') || '';
+  if (initial) { input.value = initial; show(initial); }
+  document.getElementById('vf').addEventListener('submit', e => {
+    e.preventDefault();
+    const id = input.value.trim();
+    history.replaceState(null, '', '/verify?id=' + encodeURIComponent(id));
+    show(id);
+  });
+})();
+</script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

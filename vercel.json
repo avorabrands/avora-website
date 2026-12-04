@@ -148,5 +148,11 @@
         }
       ]
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/verify/:id",
+      "destination": "/verify.html"
+    }
   ]
 }

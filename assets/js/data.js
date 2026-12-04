@@ -333,3 +333,25 @@ window.JOBS = [
   { title: 'Video Editing Intern', dur: '2–3 months', exp: 'Students & freshers', tools: 'Premiere Pro, After Effects', where: 'Remote · India' },
   { title: 'Brand Identity Intern', dur: '2–3 months', exp: 'Students & freshers', tools: 'Illustrator, typography', where: 'Remote · India' }
 ];
+
+/* ---------- Issued certificates (shown on /verify) ----------
+   To add one: copy an entry, change the fields, and put the certificate image in images/.
+   `aliases` are extra IDs that also work, e.g. the short ID used inside the QR link. */
+window.CERTIFICATES = [
+  {
+    id: 'AVORA-BA-2026-001',
+    aliases: ['AB-BA-001'],
+    name: 'Lingam Ishwarya',
+    role: 'Business Analyst Intern',
+    institution: 'International Institute of Business Studies',
+    from: '22 July 2026',
+    to: '20 October 2026',
+    issued: '20 October 2026',
+    focus: 'Business analysis and market research',
+    image: 'images/cert-AVORA-BA-2026-001.jpg',
+    signatories: [
+      { name: 'Reddy Pavan M.', title: 'Founder & Managing Director' },
+      { name: 'Praveen Devarakonda', title: 'Co Founder & Technical Lead' }
+    ]
+  }
+];

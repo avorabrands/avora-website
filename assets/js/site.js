@@ -114,7 +114,7 @@ function footer() {
           <li><a href="print.html">Print & Merch</a></li><li><a href="growth.html">Growth Plans</a></li><li><a href="kids.html">Avora Kids</a></li></ul></div>
         <div><h5>Company</h5><ul>
           <li><a href="work.html">Our Work</a></li><li><a href="about.html">About Us</a></li><li><a href="blog.html">Insights</a></li>
-          <li><a href="careers.html">Careers</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <li><a href="careers.html">Careers</a></li><li><a href="verify.html">Verify certificate</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div><h5>Visit & talk</h5><ul>
           <li>${SITE.address}</li>
           <li><a href="tel:+${SITE.phoneRaw}">${SITE.phone}</a></li>
