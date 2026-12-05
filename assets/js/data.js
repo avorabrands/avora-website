@@ -8,8 +8,9 @@ const img = (f) => IMG + encodeURI(f);
 window.SITE = {
   phone: '+91 90194 40645',
   phoneRaw: '919019440645',
-  email: 'hello.avorabrands@gmail.com', // TODO: switch to hello@avorabrands.in once the domain inbox is live
+  email: 'hello.avorabrands@gmail.com', // TODO: switch to hello@avorabrands.in once the domain inbox is live (also update the JSON-LD email in index.html and contact.html)
   address: 'HSR Layout, Bengaluru, Karnataka 560102',
+  addressMadanapalle: 'Kuravanka, Madanapalle, Andhra Pradesh',
   hours: 'Mon – Sat · 9:00 AM – 6:00 PM',
   instagram: 'https://www.instagram.com/avorabrands',
   linkedin: 'https://www.linkedin.com/company/124923992/',
@@ -22,10 +23,10 @@ window.SITE = {
 window.wa = (msg) => `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(msg)}`;
 
 window.CLIENT_LOGOS = [
-  ['logo-bhakti.png', 'Bhakti TV'], ['logo-cashalert.png', 'CashAlert'], ['logo-spacewire.png', 'Spacewire Tech'],
-  ['logo-northbean.png', 'NorthBean Interiors'], ['logo-tiara.png', 'VTIARA Hair & Skin Clinic'], ['logo-mist.png', 'MiST Unisex Salon'], ['logo-picxel.png', 'Picxel AI'],
-  ['logo-localservice.png', 'Local Service Finder'], ['logo-swagat.png', 'Swagat Stay'], ['logo-innovision.png', 'Innovision'],
-  ['logo-nijam.png', 'Nijam Maa Naijam'], ['logo-vydehi.png', 'Vydehi Institute of Medical Sciences']
+  ['logo-bhakti.webp', 'Bhakti TV'], ['logo-cashalert.webp', 'CashAlert'], ['logo-spacewire.webp', 'Spacewire Tech'],
+  ['logo-northbean.webp', 'NorthBean Interiors'], ['logo-tiara.webp', 'VTIARA Hair & Skin Clinic'], ['logo-mist.webp', 'MiST Unisex Salon'], ['logo-picxel.webp', 'Picxel AI'],
+  ['logo-localservice.webp', 'Local Service Finder'], ['logo-swagat.webp', 'Swagat Stay'], ['logo-innovision.webp', 'Innovision'],
+  ['logo-nijam.webp', 'Nijam Maa Naijam'], ['logo-vydehi.webp', 'Vydehi Institute of Medical Sciences']
 ].map(([f, n]) => ({ src: img(f), name: n }));
 
 window.CATS = {
@@ -36,7 +37,7 @@ window.PROJECTS = [
   {
     id: 'mist-salon', client: 'MiST Unisex Salon', title: 'A premium salon, now bookable online', cat: 'website',
     live: 'https://mistunisexsalon.com',
-    cover: img('mist-home.jpg'), gallery: ['mist-about.jpg', 'mist-services.jpg', 'mist-why.jpg'].map(img),
+    cover: img('mist-home.webp'), gallery: ['mist-about.webp', 'mist-services.webp', 'mist-why.webp'].map(img),
     summary: 'A website for a premium unisex salon in Kurnool covering hair, skin, makeup, bridal and clinical treatments, with online appointment booking.',
     outcome: 'A salon site that feels as premium as the studio',
     industry: 'Beauty & Wellness', services: 'Website Design, Appointment Booking, Brand Styling', timeline: 'Live now', year: '2026',
@@ -49,7 +50,7 @@ window.PROJECTS = [
   {
     id: 'vtiara-web', client: 'VTIARA Hair & Skin Clinic', title: 'A skin clinic, one tap from a consultation', cat: 'website',
     live: 'https://vtiaraclinic.com',
-    cover: img('vtiara-home.jpg'), gallery: ['vtiara-branch.jpg', 'vtiara-expert.jpg', 'vtiara-book.jpg'].map(img),
+    cover: img('vtiara-home.webp'), gallery: ['vtiara-branch.webp', 'vtiara-expert.webp', 'vtiara-book.webp'].map(img),
     summary: 'A website for a dermatologist-led hair and skin clinic in Bengaluru, covering treatments, two branches and online appointment booking.',
     outcome: 'From treatment search to booked consultation',
     industry: 'Healthcare & Wellness', services: 'Website Design, Appointment Booking, Treatment Pages', timeline: 'Live now', year: '2026',
@@ -62,7 +63,7 @@ window.PROJECTS = [
   {
     id: 'convertly', client: 'Avora Convertly', title: 'Free file tools that run in the browser', cat: 'website',
     live: 'https://convertly.avorabrands.in',
-    cover: img('convertly-home.jpg'), gallery: ['convertly-tools.jpg', 'convertly-tool.jpg', 'convertly-dark.jpg'].map(img),
+    cover: img('convertly-home.webp'), gallery: ['convertly-tools.webp', 'convertly-tool.webp', 'convertly-dark.webp'].map(img),
     short: 'Our free file converter for students, with 47 browser tools.',
     summary: 'Our own free file converter for students: 47 tools for PDF, Word, slides, images, audio and video, with no sign-up and no uploads.',
     outcome: 'Study files in the right format, in a few clicks',
@@ -75,7 +76,7 @@ window.PROJECTS = [
   },
   {
     id: 'tiara', client: 'VTIARA Hair & Skin Clinic', title: 'Clinical trust, in a thumb-stopping ad', cat: 'social',
-    cover: img('tiara-social1.jpg'), gallery: ['tiara-social2.jpg', 'tiara-social3.jpg', 'tiara-social4.jpg'].map(img),
+    cover: img('tiara-social1.webp'), gallery: ['tiara-social2.webp', 'tiara-social3.webp', 'tiara-social4.webp'].map(img),
     short: 'Instagram and display ads for an Indiranagar skin clinic.',
     summary: 'Instagram and display ad creatives for three treatment campaigns at an Indiranagar dermatology clinic.',
     outcome: 'Turning scrolls into skin consultations',
@@ -88,7 +89,7 @@ window.PROJECTS = [
   },
   {
     id: 'wanderly', client: 'Wanderly Travels', title: 'Beautiful photos, finally one brand', cat: 'social',
-    cover: img('img-social.jpg'), gallery: [],
+    cover: img('img-social.webp'), gallery: [],
     summary: 'A cohesive Instagram system for a travel brand: 12 post templates, stories, reel covers and a content guide.',
     outcome: 'One travel story across every post',
     industry: 'Travel & Tourism', services: 'Social Media Design, Templates', timeline: '2 weeks', year: '2026',
@@ -100,7 +101,7 @@ window.PROJECTS = [
   },
   {
     id: 'veluguvani', client: 'Sri Veluguvani', title: '64 pages of Telugu storytelling, every month', cat: 'graphic',
-    cover: img('veluguvani1.jpg'), gallery: [img('veluguvani2.jpg')],
+    cover: img('veluguvani1.webp'), gallery: [img('veluguvani2.webp')],
     short: 'Covers and 64-page layouts for a Telugu monthly magazine.',
     summary: 'Cover design and 64-page inner layouts for a Telugu political and social monthly from Annamayya District.',
     outcome: 'Telugu news, beautifully told each month',
@@ -113,7 +114,7 @@ window.PROJECTS = [
   },
   {
     id: 'cashalert-brand', client: 'CashAlert', title: 'A purple mark merchants know at the counter', cat: 'branding',
-    cover: img('cashalert1.1.jpg'), gallery: ['cashalert1.2.jpg', 'cashalert1.3.jpg', 'cashalert1.4.jpg'].map(img),
+    cover: img('cashalert1.1.webp'), gallery: ['cashalert1.2.webp', 'cashalert1.3.webp', 'cashalert1.4.webp'].map(img),
     short: 'Brand identity for a payment voice-alert app, from logo to merch.',
     summary: 'Brand identity for a payment voice-alert app, rolled out to QR stands, stationery and merchandise.',
     outcome: 'A brand merchants trust at the counter',
@@ -126,7 +127,7 @@ window.PROJECTS = [
   },
   {
     id: 'cashalert-app', client: 'CashAlert', title: 'Every payment, spoken in your language', cat: 'app',
-    cover: img('cashalert-app-thumb.jpg'), gallery: ['Cashalert1.jpg', 'Cashalert2.jpg', 'Cashalert3.jpg', 'Cashalert4.jpg', 'Cashalert5.jpg', 'Cashalert6.jpg'].map(img),
+    cover: img('cashalert-app-thumb.webp'), gallery: ['Cashalert1.webp', 'Cashalert2.webp', 'Cashalert3.webp', 'Cashalert4.webp', 'Cashalert5.webp', 'Cashalert6.webp'].map(img),
     summary: 'Mobile app UI for the CashAlert payment voice-alert app, from onboarding to multilingual alerts.',
     outcome: 'Every payment, heard instantly',
     industry: 'FinTech & Payments', services: 'Mobile App UI/UX, App Icon, Splash', timeline: '3 weeks', year: 'Nov 2025',
@@ -138,7 +139,7 @@ window.PROJECTS = [
   },
   {
     id: 'bhaktitv', client: 'Bhakti TV', title: 'Devotion, designed for every generation', cat: 'app',
-    cover: img('img-bhaktitv.jpg'), gallery: ['img-bhaktitv-1.jpg', 'img-bhaktitv-2.jpg', 'img-bhaktitv-3.jpg', 'img-bhaktitv-4.jpg', 'img-bhaktitv-5.jpg', 'img-bhaktitv-6.jpg'].map(img),
+    cover: img('img-bhaktitv.webp'), gallery: ['img-bhaktitv-1.webp', 'img-bhaktitv-2.webp', 'img-bhaktitv-3.webp', 'img-bhaktitv-4.webp', 'img-bhaktitv-5.webp', 'img-bhaktitv-6.webp'].map(img),
     short: 'Mobile app design for a devotional audio and video platform.',
     summary: 'Mobile app design for a devotional audio and video platform with bhajans, mantras, kathas and Bhakti Reels.',
     outcome: 'Bhajans, kathas & reels in one calm app',
@@ -151,7 +152,7 @@ window.PROJECTS = [
   },
   {
     id: 'bhaktilok', client: 'Bhaktilok', title: 'A sacred space in your pocket', cat: 'app',
-    cover: img('img-bhaktilok-1.jpg'), gallery: ['img-bhaktilok-2.jpg', 'img-bhaktilok-3.jpg', 'img-bhaktilok-4.jpg', 'img-bhaktilok-6.jpg', 'img-bhaktilok-7.jpg'].map(img),
+    cover: img('img-bhaktilok-1.webp'), gallery: ['img-bhaktilok-2.webp', 'img-bhaktilok-3.webp', 'img-bhaktilok-4.webp', 'img-bhaktilok-6.webp', 'img-bhaktilok-7.webp'].map(img),
     summary: 'A saffron-and-cream app for mantras, bhajans, aartis, ringtones and spiritual alarms.',
     outcome: 'Daily devotion, from mantra to aarti',
     industry: 'Spiritual & Devotional', services: 'Mobile App Design, UX Research', timeline: '8 weeks', year: 'Jun 2026',
@@ -163,7 +164,7 @@ window.PROJECTS = [
   },
   {
     id: 'localservice-brand', client: 'Local Service Finder', title: 'From logo to toolbox, one trusted crew', cat: 'branding',
-    cover: img('lsf-brand-1.jpg'), gallery: ['lsf-brand-2.jpg', 'lsf-brand-3.jpg', 'lsf-brand-4.jpg', 'lsf-brand-5.jpg', 'lsf-brand-6.jpg'].map(img),
+    cover: img('lsf-brand-1.webp'), gallery: ['lsf-brand-2.webp', 'lsf-brand-3.webp', 'lsf-brand-4.webp', 'lsf-brand-5.webp', 'lsf-brand-6.webp'].map(img),
     summary: 'Identity for a hyperlocal services platform, from logo to toolboxes and staff uniforms.',
     outcome: 'Trust from the office to the doorstep',
     industry: 'Local Services', services: 'Branding, Stationery, Merchandise', timeline: '4 weeks', year: 'Aug 2025',
@@ -175,7 +176,7 @@ window.PROJECTS = [
   },
   {
     id: 'localservice-web', client: 'Local Service Finder', title: 'Finding local help, minus the stress', cat: 'website',
-    cover: img('lsf-web-thumb.jpg'), gallery: ['lsf-web-1.jpg', 'lsf-web-2.jpg', 'lsf-web-3.jpg', 'lsf-web-4.jpg', 'lsf-web-5.jpg', 'lsf-web-6.jpg'].map(img),
+    cover: img('lsf-web-thumb.webp'), gallery: ['lsf-web-1.webp', 'lsf-web-2.webp', 'lsf-web-3.webp', 'lsf-web-4.webp', 'lsf-web-5.webp', 'lsf-web-6.webp'].map(img),
     short: 'Website for finding, booking and paying local service providers.',
     summary: 'A multi-page website covering discovery, provider profiles, booking and payments.',
     outcome: 'Trusted local help, booked in minutes',
@@ -188,7 +189,7 @@ window.PROJECTS = [
   },
   {
     id: 'picxel-brand', client: 'Picxel AI', title: 'Navy, amber and a brand built for AI', cat: 'branding',
-    cover: img('PicxelAI1.2.jpg'), gallery: ['PicxelAI1.3.jpg', 'PicxelAI1.4.jpg', 'PicxelAI1.5.jpg', 'PicxelAI1.6.jpg'].map(img),
+    cover: img('PicxelAI1.2.webp'), gallery: ['PicxelAI1.3.webp', 'PicxelAI1.4.webp', 'PicxelAI1.5.webp', 'PicxelAI1.6.webp'].map(img),
     summary: 'Navy-and-amber identity for an AI creator platform, across stationery and merch.',
     outcome: 'A premium face for AI creativity',
     industry: 'AI & Technology', services: 'Logo, Brand Identity, Stationery, Merchandise', timeline: '3 weeks', year: '2026',
@@ -200,7 +201,7 @@ window.PROJECTS = [
   },
   {
     id: 'picxel-app', client: 'Picxel AI', title: 'Turning photos into possibilities', cat: 'app',
-    cover: img('picxel-app-thumb.jpg'), gallery: ['PicxelAI1.jpg', 'PicxelAI2.jpg', 'PicxelAI3.jpg', 'PicxelAI4.jpg', 'PicxelAI5.jpg', 'PicxelAI6.jpg'].map(img),
+    cover: img('picxel-app-thumb.webp'), gallery: ['PicxelAI1.webp', 'PicxelAI2.webp', 'PicxelAI3.webp', 'PicxelAI4.webp', 'PicxelAI5.webp', 'PicxelAI6.webp'].map(img),
     short: 'Product UI for an AI photo transformation app with 500+ templates.',
     summary: 'Product UI for an AI image-transformation app with 500+ premium templates.',
     outcome: 'Turn any photo into stunning visuals',
@@ -213,7 +214,7 @@ window.PROJECTS = [
   },
   {
     id: 'swagat', client: 'Swagat Stay', title: 'A PG search that feels like coming home', cat: 'app',
-    cover: img('swagat-thumb.jpg'), gallery: ['img-swagat-1.jpg', 'img-swagat-2.jpg', 'img-swagat-3.jpg', 'img-swagat-4.jpg', 'img-swagat-5.jpg', 'img-swagat-6.jpg'].map(img),
+    cover: img('swagat-thumb.webp'), gallery: ['img-swagat-1.webp', 'img-swagat-2.webp', 'img-swagat-3.webp', 'img-swagat-4.webp', 'img-swagat-5.webp', 'img-swagat-6.webp'].map(img),
     short: 'Mobile app for finding and booking PG and rental stays.',
     summary: 'Mobile app for a PG and rental-stay platform with smart search and simple booking.',
     outcome: 'Finding a PG stay, made stress-free',
@@ -226,7 +227,7 @@ window.PROJECTS = [
   },
   {
     id: 'vydehi', client: 'Vydehi Institute of Medical Sciences', title: '30+ course brochures, one recognisable look', cat: 'graphic',
-    cover: img('vydehi-thumb.jpg'), gallery: ['vydehi-cover.jpg', 'vydehi-page-2.jpg', 'vydehi-page-3.jpg', 'vydehi-page-4.jpg', 'vydehi-page-5.jpg'].map(img),
+    cover: img('vydehi-thumb.webp'), gallery: ['vydehi-cover.webp', 'vydehi-page-2.webp', 'vydehi-page-3.webp', 'vydehi-page-4.webp', 'vydehi-page-5.webp'].map(img),
     summary: 'Admission brochures for 30+ allied-health and medical courses at a leading Bengaluru teaching hospital.',
     outcome: 'Helping students choose their career',
     industry: 'Healthcare Education', services: 'Brochure Design, Course Collaterals, Print-ready Files', timeline: 'Ongoing', year: '2026',
@@ -238,7 +239,7 @@ window.PROJECTS = [
   },
   {
     id: 'thumbnails', client: 'Food & travel creators', title: 'Designed to win the one-second scroll', cat: 'graphic',
-    cover: img('thumbnails1.jpg'), gallery: [img('thumbnails2.jpg')],
+    cover: img('thumbnails1.webp'), gallery: [img('thumbnails2.webp')],
     summary: 'YouTube thumbnails and billboard creatives for food-content and travel-vlog creators.',
     outcome: 'Thumbnails that earn the click',
     industry: 'Digital & Outdoor Media', services: 'YouTube Thumbnails, Billboard Creatives', timeline: 'Per project', year: '2026',
@@ -251,12 +252,12 @@ window.PROJECTS = [
 ];
 
 window.TEAM = {
-  founder: { name: 'Reddy Pavan M', role: 'Founder & CEO', img: img('founder.jpg') },
+  founder: { name: 'Reddy Pavan M', role: 'Founder & CEO', img: img('founder.webp') },
   cofounders: [
-    { name: 'Namratha E', role: 'Co-Founder & Creative Director', img: img('about-namratha.jpg') }
+    { name: 'Namratha E', role: 'Co-Founder & Creative Director', img: img('about-namratha.webp') }
   ],
   team: [
-    { name: 'Praveen Devarakonda', role: 'Co-Founder & Technical Lead', img: img('about-praveen-v2.jpg') },
+    { name: 'Praveen Devarakonda', role: 'Co-Founder & Technical Lead', img: img('about-praveen-v2.webp') },
     { name: 'Vignesh', role: 'Business Manager', img: img('about-vignesh-v2.webp') }
   ]
 };
@@ -277,7 +278,7 @@ window.POSTS = [
   "author": "Praveen Devarakonda",
   "role": "Co-Founder & Technical Lead",
   "date": "2026-11-24",
-  "img": "images/post-website.jpg",
+  "img": "images/post-website.webp",
   "read": "5 min read"
  },
  {
@@ -288,7 +289,7 @@ window.POSTS = [
   "author": "Namratha E",
   "role": "Co-Founder & Creative Director",
   "date": "2026-07-28",
-  "img": "images/post-brand-identity.jpg",
+  "img": "images/post-brand-identity.webp",
   "read": "8 min read"
  },
  {
@@ -299,7 +300,7 @@ window.POSTS = [
   "author": "Reddy Pavan M",
   "role": "Founder & CEO",
   "date": "2026-07-22",
-  "img": "images/post-ux-mistakes.jpg",
+  "img": "images/post-ux-mistakes.webp",
   "read": "6 min read"
  },
  {
@@ -310,7 +311,7 @@ window.POSTS = [
   "author": "Namratha E",
   "role": "Co-Founder & Creative Director",
   "date": "2026-07-10",
-  "img": "images/post-cmyk.jpg",
+  "img": "images/post-cmyk.webp",
   "read": "6 min read"
  },
  {
@@ -321,7 +322,7 @@ window.POSTS = [
   "author": "Reddy Pavan M",
   "role": "Founder & CEO",
   "date": "2026-07-05",
-  "img": "images/post-colour.jpg",
+  "img": "images/post-colour.webp",
   "read": "7 min read"
  }
 ];
@@ -348,7 +349,7 @@ window.CERTIFICATES = [
     to: '20 October 2026',
     issued: '20 October 2026',
     focus: 'Business analysis and market research',
-    image: 'images/cert-AVORA-BA-2026-001.jpg',
+    image: 'images/cert-AVORA-BA-2026-001.webp',
     signatories: [
       { name: 'Reddy Pavan M.', title: 'Founder & Managing Director' },
       { name: 'Praveen Devarakonda', title: 'Co Founder & Technical Lead' }

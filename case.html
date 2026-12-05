@@ -36,6 +36,7 @@
     const i = Math.max(0, PROJECTS.findIndex(p => p.id === id)), p = PROJECTS[i], next = PROJECTS[(i + 1) % PROJECTS.length];
     document.title = `${p.client}, ${CATS[p.cat]} Project | Avora Brands`;
     document.querySelector('meta[name=description]').content = p.summary;
+    { const u = `https://www.avorabrands.in/case?p=${p.id}`; const c = document.createElement("link"); c.rel = "canonical"; c.href = u; document.head.appendChild(c); document.querySelector("meta[property=\"og:url\"]").content = u; }
     const g = /-thumb\./.test(p.cover) ? p.gallery : [p.cover, ...p.gallery];
     document.getElementById('cs').innerHTML = `
     <section class="page-hero work-hero3 cs-hero">

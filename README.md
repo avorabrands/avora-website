@@ -14,6 +14,7 @@ Static site: plain HTML + one CSS file + two JS files. No build step.
 | `careers.html` | Culture, open roles, internship, application form |
 | `kids.html` | Avora Kids (kids store): playground (doodle → T-shirt/mug/frame/tote, name puzzle, storybook cover), age filters, 11 creative kits/personalised gifts (list in the page script), drawing-to-toy, folk art kits, parents section. Orders go as a WhatsApp list. |
 | `contact.html` | Quote form, contact cards, map, FAQ |
+| `madanapalle.html` / `bengaluru.html` | City pages for local search: every service with links, why us, FAQ. Generated content is plain HTML; edit directly. |
 
 Quote forms (Home, Contact) email the enquiry and also open WhatsApp (+91 90194 40645) with the same message. No backend to run.
 
@@ -36,6 +37,7 @@ python3 serve.py 5199
 
 ## Images
 All 140 visuals from the live site are in `images/`, resized to max 1,600 px (about 33 MB instead of 105 MB), so the site no longer depends on avorabrands.in being online.
+- Pages use WebP copies (max 1,200 px wide, about 11 MB in total). The original JPG/PNG files were removed (they remain in git history); only `share-avora.jpg` (social previews) and the favicons are still used as JPG/PNG. To add a photo, convert it with `cwebp -q 76 -resize 1200 0 in.jpg -o out.webp`.
 - Local Service Finder files were renamed (no spaces): `lsf-brand-1..6.jpg`, `lsf-web-1..6.jpg`; `desktop view.jpg` became `desktopview.jpg`.
 - Every photo was checked against its section; a few mismatches carried over from the live site were corrected (e.g. "Photo mugs & bottles" now shows personalised mugs/bottles, "Canvas prints" shows the canvas photo).
 - Wanderly Travels has only one real visual on the live site (`img-social.jpg`), so its case study shows that cover and no gallery. Add more Wanderly work to `gallery` in `assets/js/data.js` when you have it.

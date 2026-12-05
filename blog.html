@@ -10,6 +10,7 @@
 <meta property="og:title" content="Insights | Branding, Design, Print &amp; Gifting Guides | Avora Brands">
 <meta property="og:description" content="Practical guides on branding, UI/UX, print and gifting, written by the Avora Brands founders and team.">
 <meta property="og:url" content="https://www.avorabrands.in/blog">
+<link rel="canonical" href="https://www.avorabrands.in/blog">
 <meta property="og:image" content="https://www.avorabrands.in/images/share-avora.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1106">
@@ -128,7 +129,7 @@
       <div class="ins-grid" id="posts"></div>
 
       <div class="ins-ask reveal">
-        <div class="l"><div class="fc"><img src="images/founder.jpg" alt=""><img src="images/about-namratha.jpg" alt=""><img src="images/about-praveen-v2.jpg" alt=""><img src="images/about-vignesh-v2.webp" alt=""></div>
+        <div class="l"><div class="fc"><img width="1200" height="1446" src="images/founder.webp" alt=""><img width="1086" height="1400" src="images/about-namratha.webp" alt=""><img width="1000" height="1308" src="images/about-praveen-v2.webp" alt=""><img width="851" height="1280" src="images/about-vignesh-v2.webp" alt=""></div>
           <div><b>Have a question we haven't written about?</b><p>Ask us on WhatsApp. One of us will reply, usually the same day.</p></div></div>
         <a class="btn btn--gold" id="askWa" href="contact.html" target="_blank" rel="noopener">Ask on WhatsApp <i data-i="arrow"></i></a>
       </div>
@@ -139,15 +140,15 @@
 <script src="assets/js/data.js"></script>
 <script>
   (() => {
-    const FACE = { 'Reddy Pavan M': 'images/founder.jpg', 'Namratha E': 'images/about-namratha.jpg', 'Praveen Devarakonda': 'images/about-praveen-v2.jpg', 'Vignesh': 'images/about-vignesh-v2.webp' };
+    const FACE = { 'Reddy Pavan M': 'images/founder.webp', 'Namratha E': 'images/about-namratha.webp', 'Praveen Devarakonda': 'images/about-praveen-v2.webp', 'Vignesh': 'images/about-vignesh-v2.webp' };
     const ROLE = { 'Reddy Pavan M': 'Founder', 'Namratha E': 'Co-Founder', 'Praveen Devarakonda': 'Co-Founder', 'Vignesh': 'Business Manager' };
     const fmt = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
     const arrow = '<span class="ic"><i data-i="arrow"></i></span>';
-    const by = p => `<div class="ins-by"><img src="${FACE[p.author]}" alt=""><div><b>${p.author}</b><small>${p.role} · ${fmt(p.date)}</small></div></div>`;
+    const by = p => `<div class="ins-by"><img loading="lazy" decoding="async" src="${FACE[p.author]}" alt=""><div><b>${p.author}</b><small>${p.role} · ${fmt(p.date)}</small></div></div>`;
     const [first, ...rest] = POSTS;
     const feat = document.getElementById('feature');
     feat.innerHTML = `<a class="ins-feat reveal" href="post.html?p=${first.id}">
-      <div class="im"><img src="${first.img}" alt=""><span class="ins-tag gold">Latest · ${first.cat}</span></div>
+      <div class="im"><img loading="lazy" decoding="async" src="${first.img}" alt=""><span class="ins-tag gold">Latest · ${first.cat}</span></div>
       <div class="tx"><span class="muted" style="font-weight:700;font-size:13.5px">${first.read}</span><h2>${first.title}</h2><p>${first.excerpt}</p>${by(first)}<span class="ins-go">Read the guide ${arrow}</span></div></a>`;
     const card = (p, i) => `<a class="ins-card reveal" style="--d:${(i % 2) * .08}s" href="post.html?p=${p.id}" data-c="${p.cat}">
       <div class="im"><img src="${p.img}" alt="" loading="lazy"><span class="ins-tag">${p.cat}</span><span class="rt">${p.read}</span></div>

@@ -10,6 +10,7 @@
 <meta property="og:title" content="Our Work | Branding, Apps &amp; Print Projects | Avora Brands">
 <meta property="og:description" content="17 case studies: VTIARA Clinic, Sri Veluguvani, CashAlert, Bhakti TV, Picxel AI, Local Service Finder, Swagat Stay and more.">
 <meta property="og:url" content="https://www.avorabrands.in/work">
+<link rel="canonical" href="https://www.avorabrands.in/work">
 <meta property="og:image" content="https://www.avorabrands.in/images/share-avora.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="1106">
@@ -67,7 +68,7 @@
     const clients = new Set(PROJECTS.map(p => p.client)).size;
     document.getElementById('spCount').textContent = `${PROJECTS.length} projects · ${clients} clients`;
     const rail = document.getElementById('spRail'), bg = document.getElementById('spBg'), img = document.getElementById('spImg'), frame = document.getElementById('spFrame'), text = document.getElementById('spText');
-    rail.innerHTML = F.map((p, i) => `<button role="tab" data-i="${i}" aria-label="${p.client}"><img src="${p.cover}" alt=""><span><b>${p.client}</b><small>${CATS[p.cat]}</small></span><i></i></button>`).join('');
+    rail.innerHTML = F.map((p, i) => `<button role="tab" data-i="${i}" aria-label="${p.client}"><img loading="lazy" decoding="async" src="${p.cover}" alt=""><span><b>${p.client}</b><small>${CATS[p.cat]}</small></span><i></i></button>`).join('');
     let cur = -1, timer;
     const DUR = 6000;
     const go = i => {

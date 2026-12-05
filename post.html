@@ -47,6 +47,7 @@
     const fmt = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
     document.title = `${p.title}, Avora Brands Insights`;
     document.querySelector('meta[name=description]').content = p.excerpt;
+    { const u = `https://www.avorabrands.in/post?p=${p.id}`; const c = document.createElement("link"); c.rel = "canonical"; c.href = u; document.head.appendChild(c); document.querySelector("meta[property=\"og:url\"]").content = u; }
     const url = location.href;
     document.getElementById('post').innerHTML = `
     <section class="page-hero" style="padding-bottom:130px">

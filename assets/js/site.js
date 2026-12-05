@@ -15,7 +15,7 @@ window.logoSVG = () => {
   const k = 'lg' + (logoN++);
   /* Real Avora mark from avorabrands.in + live-text wordmark (gold "BRANDS") */
   return `<span class="brand-lockup" role="img" aria-label="Avora Brands">
-<img class="brand-mark" src="images/logo-mark.png" alt="" width="412" height="240">
+<img class="brand-mark" src="images/logo-mark.webp" alt="" width="412" height="240">
 <span class="brand-word" aria-hidden="true"><b>ΛVORΛ</b><i>BRANDS</i></span>
 </span>`;
 };
@@ -114,9 +114,10 @@ function footer() {
           <li><a href="print.html">Print & Merch</a></li><li><a href="growth.html">Growth Plans</a></li><li><a href="kids.html">Avora Kids</a></li></ul></div>
         <div><h5>Company</h5><ul>
           <li><a href="work.html">Our Work</a></li><li><a href="about.html">About Us</a></li><li><a href="blog.html">Insights</a></li>
-          <li><a href="careers.html">Careers</a></li><li><a href="verify.html">Verify certificate</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+          <li><a href="bengaluru">Bengaluru</a></li><li><a href="madanapalle">Madanapalle</a></li><li><a href="careers.html">Careers</a></li><li><a href="verify.html">Verify certificate</a></li><li><a href="contact.html">Contact</a></li></ul></div>
         <div><h5>Visit & talk</h5><ul>
-          <li>${SITE.address}</li>
+          <li><b>Bengaluru:</b> ${SITE.address}</li>
+          <li><b>Madanapalle:</b> ${SITE.addressMadanapalle}</li>
           <li><a href="tel:+${SITE.phoneRaw}">${SITE.phone}</a></li>
           <li><a href="mailto:${SITE.email}">${SITE.email}</a></li>
           <li>${SITE.hours}</li></ul>
@@ -125,7 +126,7 @@ function footer() {
       </div>
       <div class="giant" aria-hidden="true">avora brands</div>
       <p class="foot-note">Business Setup services are administrative assistance and coordination only. Avora Brands is not a firm of Chartered Accountants, Company Secretaries or advocates, and is not a government agency. Regulated work is done by independent qualified professionals who invoice clients directly.</p>
-      <div class="foot-bottom"><span>© 2026 Avora Brands. All rights reserved.</span><span>Made with <span style="color:#E2475B" aria-label="love">♥</span> in Bengaluru &amp; Madanapalle</span></div>
+      <div class="foot-bottom"><span>© 2026 Avora Brands. All rights reserved.</span><span>Made with <span style="color:#E2475B" aria-label="love">♥</span> in <a href="bengaluru">Bengaluru</a> &amp; <a href="madanapalle">Madanapalle</a></span></div>
     </div>
   </footer>
   <div class="fabs" aria-label="Contact us">
