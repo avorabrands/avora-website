@@ -25,7 +25,7 @@ window.wa = (msg) => `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(m
 window.CLIENT_LOGOS = [
   ['logo-northbean.webp', 'NorthBean Interiors'], ['logo-tiara.webp', 'VTIARA Hair & Skin Clinic'], ['logo-mist.webp', 'MiST Unisex Salon'],
   ['logo-localservice.webp', 'Local Service Finder'], ['logo-swagat.webp', 'Swagat Stay'], ['logo-innovision.webp', 'Innovision'],
-  ['logo-nijam.webp', 'Nijam Maa Naijam'], ['logo-vydehi.webp', 'Vydehi Institute of Medical Sciences']
+  ['logo-nijam.webp', 'Nijam Maa Naijam'], ['logo-vydehi.webp', 'Vydehi Institute of Medical Sciences'], ['logo-reddypavan.webp', 'Reddy Pavan']
 ].map(([f, n]) => ({ src: img(f), name: n }));
 
 window.CATS = {
