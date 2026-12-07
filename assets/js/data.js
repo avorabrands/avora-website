@@ -23,8 +23,7 @@ window.SITE = {
 window.wa = (msg) => `https://wa.me/${SITE.phoneRaw}?text=${encodeURIComponent(msg)}`;
 
 window.CLIENT_LOGOS = [
-  ['logo-bhakti.webp', 'Bhakti TV'], ['logo-cashalert.webp', 'CashAlert'], ['logo-spacewire.webp', 'Spacewire Tech'],
-  ['logo-northbean.webp', 'NorthBean Interiors'], ['logo-tiara.webp', 'VTIARA Hair & Skin Clinic'], ['logo-mist.webp', 'MiST Unisex Salon'], ['logo-picxel.webp', 'Picxel AI'],
+  ['logo-northbean.webp', 'NorthBean Interiors'], ['logo-tiara.webp', 'VTIARA Hair & Skin Clinic'], ['logo-mist.webp', 'MiST Unisex Salon'],
   ['logo-localservice.webp', 'Local Service Finder'], ['logo-swagat.webp', 'Swagat Stay'], ['logo-innovision.webp', 'Innovision'],
   ['logo-nijam.webp', 'Nijam Maa Naijam'], ['logo-vydehi.webp', 'Vydehi Institute of Medical Sciences']
 ].map(([f, n]) => ({ src: img(f), name: n }));
@@ -113,44 +112,6 @@ window.PROJECTS = [
     deliverables: ['Cover design (per edition)', '64-page inner layouts', 'Table of contents', 'Advertisement pages', 'Press-ready PDFs']
   },
   {
-    id: 'cashalert-brand', client: 'CashAlert', title: 'A purple mark merchants know at the counter', cat: 'branding',
-    cover: img('cashalert1.1.webp'), gallery: ['cashalert1.2.webp', 'cashalert1.3.webp', 'cashalert1.4.webp'].map(img),
-    short: 'Brand identity for a payment voice-alert app, from logo to merch.',
-    summary: 'Brand identity for a payment voice-alert app, rolled out to QR stands, stationery and merchandise.',
-    outcome: 'A brand merchants trust at the counter',
-    industry: 'FinTech & Payments', services: 'Logo, Brand Identity, Stationery, Merchandise', timeline: '3 weeks', year: '2026',
-    overview: 'CashAlert is a real-time payment voice-alert app that helps merchants hear every payment the moment it lands. They needed an identity that feels trustworthy, fast and instantly recognisable at the counter.',
-    challenge: 'FinTech brands often look generic or cold. CashAlert had to signal speed and security, and work equally well on a phone screen, a printed QR stand and a branded mug.',
-    solution: 'A distinctive logo mark with a deep-purple palette, rolled out into a complete system: QR payment stands, business cards, stationery, bottles, mugs and ID cards.',
-    results: [['Approval', 'Signed off in the first revision'], ['Reach', 'One look across screen, counter & merch'], ['System', 'Full guidelines for in-house use'], ['Print', 'Production-ready files delivered']],
-    deliverables: ['Logo suite & guidelines', 'Colour & type system', 'QR payment stand', 'Business cards & stationery', 'Mug, bottle, notebook, ID card', 'Print & digital files']
-  },
-  {
-    id: 'cashalert-app', client: 'CashAlert', title: 'Every payment, spoken in your language', cat: 'app',
-    cover: img('cashalert-app-thumb.webp'), gallery: ['Cashalert1.webp', 'Cashalert2.webp', 'Cashalert3.webp', 'Cashalert4.webp', 'Cashalert5.webp', 'Cashalert6.webp'].map(img),
-    summary: 'Mobile app UI for the CashAlert payment voice-alert app, from onboarding to multilingual alerts.',
-    outcome: 'Every payment, heard instantly',
-    industry: 'FinTech & Payments', services: 'Mobile App UI/UX, App Icon, Splash', timeline: '3 weeks', year: 'Nov 2025',
-    overview: 'Alongside the brand, we designed the CashAlert app itself: the screens a shopkeeper sees every day to confirm payments and hear voice alerts in their own language.',
-    challenge: 'Merchants are busy and not always tech-first. The app needed large, glanceable states, minimal steps and language choice up front.',
-    solution: 'A high-contrast UI with big payment states, a one-tap language picker and a calm, trustworthy palette carried over from the brand.',
-    results: [['Speed', 'Full UI in 3 weeks'], ['Access', 'Multi-language alerts up front'], ['Handoff', 'Developer-ready Figma'], ['Consistency', 'Matches the brand system']],
-    deliverables: ['App UI (iOS + Android)', 'App icon & splash screen', 'Onboarding & language flow', 'Payment history screens', 'Social launch templates', 'Figma handoff']
-  },
-  {
-    id: 'bhaktitv', client: 'Bhakti TV', title: 'Devotion, designed for every generation', cat: 'app',
-    cover: img('img-bhaktitv.webp'), gallery: ['img-bhaktitv-1.webp', 'img-bhaktitv-2.webp', 'img-bhaktitv-3.webp', 'img-bhaktitv-4.webp', 'img-bhaktitv-5.webp', 'img-bhaktitv-6.webp'].map(img),
-    short: 'Mobile app design for a devotional audio and video platform.',
-    summary: 'Mobile app design for a devotional audio and video platform with bhajans, mantras, kathas and Bhakti Reels.',
-    outcome: 'Bhajans, kathas & reels in one calm app',
-    industry: 'Media & Entertainment', services: 'Mobile App Design, UX Research', timeline: '6 weeks', year: 'Jun 2026',
-    overview: 'Bhakti TV streams bhajans, mantras, aartis, kathas and short Bhakti Reels. They wanted an app that feels sacred and immersive, yet is simple enough for every age group.',
-    challenge: 'Devotional apps often feel dated or cluttered. Our users ranged from young seekers to elderly devotees who use the app daily.',
-    solution: 'A warm saffron-gold UI with clean content cards, an easy player, a short-video Reels feature and an onboarding flow that makes first-time users feel welcome.',
-    results: [['Scope', 'Home, player, library, reels, profile'], ['Audience', 'Designed for all age groups'], ['System', 'Reusable component library'], ['Handoff', 'Developer-ready prototype']],
-    deliverables: ['App UI (iOS + Android)', 'Home, player & library', 'Bhakti Reels short-video UI', 'Onboarding & profile', 'Component library', 'Figma prototype']
-  },
-  {
     id: 'bhaktilok', client: 'Bhaktilok', title: 'A sacred space in your pocket', cat: 'app',
     cover: img('img-bhaktilok-1.webp'), gallery: ['img-bhaktilok-2.webp', 'img-bhaktilok-3.webp', 'img-bhaktilok-4.webp', 'img-bhaktilok-6.webp', 'img-bhaktilok-7.webp'].map(img),
     summary: 'A saffron-and-cream app for mantras, bhajans, aartis, ringtones and spiritual alarms.',
@@ -186,31 +147,6 @@ window.PROJECTS = [
     solution: 'Clear category pages, provider profiles with trust signals, a short booking-to-payment flow and a responsive design system shared across every page.',
     results: [['Scope', '6+ pages designed'], ['Flow', 'Booking & payment completed'], ['Approval', 'Approved on first presentation'], ['System', 'Responsive design system']],
     deliverables: ['Homepage & landing pages', 'Category & provider pages', 'Booking & payment flow', 'Bookings management', 'Account & settings', 'Responsive design system']
-  },
-  {
-    id: 'picxel-brand', client: 'Picxel AI', title: 'Navy, amber and a brand built for AI', cat: 'branding',
-    cover: img('PicxelAI1.2.webp'), gallery: ['PicxelAI1.3.webp', 'PicxelAI1.4.webp', 'PicxelAI1.5.webp', 'PicxelAI1.6.webp'].map(img),
-    summary: 'Navy-and-amber identity for an AI creator platform, across stationery and merch.',
-    outcome: 'A premium face for AI creativity',
-    industry: 'AI & Technology', services: 'Logo, Brand Identity, Stationery, Merchandise', timeline: '3 weeks', year: '2026',
-    overview: 'Picxel AI is an AI-powered platform for creators and businesses. We built an identity that matches its technology: bold, modern and memorable, online and offline.',
-    challenge: 'AI brands tend to look the same. Picxel needed a mark that stands out on a screen and still looks premium on a mug or folder.',
-    solution: 'A distinctive mark with a navy-and-amber palette, rolled out across business cards, letterhead, notebooks, mugs, bottles and folders.',
-    results: [['Approval', 'Signed off in the first revision'], ['System', 'Guidelines + colour & type'], ['Merch', 'Full stationery & merch kit'], ['Files', 'Print & digital ready']],
-    deliverables: ['Logo suite & guidelines', 'Colour & type system', 'Business cards', 'Letterhead & stationery', 'Mug, bottle, notebook, folder', 'Print & digital files']
-  },
-  {
-    id: 'picxel-app', client: 'Picxel AI', title: 'Turning photos into possibilities', cat: 'app',
-    cover: img('picxel-app-thumb.webp'), gallery: ['PicxelAI1.webp', 'PicxelAI2.webp', 'PicxelAI3.webp', 'PicxelAI4.webp', 'PicxelAI5.webp', 'PicxelAI6.webp'].map(img),
-    short: 'Product UI for an AI photo transformation app with 500+ templates.',
-    summary: 'Product UI for an AI image-transformation app with 500+ premium templates.',
-    outcome: 'Turn any photo into stunning visuals',
-    industry: 'AI & Technology', services: 'Mobile App UI, Wireframing, Prototyping', timeline: '4 weeks', year: 'Feb 2026',
-    overview: 'Picxel AI turns photos into polished visuals using 500+ templates. We designed the product UI to feel exciting and approachable for photographers and creators.',
-    challenge: 'AI tools can feel intimidating. The interface had to show off the power of AI without losing the human, creative feel.',
-    solution: 'An electric palette, generous before/after previews and a clean template browser that makes every transformation feel one tap away.',
-    results: [['Scope', 'Product UI with 500+ previews'], ['Approval', 'Approved in the first revision'], ['Assets', 'App icon & social kit'], ['Handoff', 'Figma design system']],
-    deliverables: ['Product UI screens', 'Template browser', 'App icon & assets', 'Social media kit', 'Figma design system']
   },
   {
     id: 'swagat', client: 'Swagat Stay', title: 'A PG search that feels like coming home', cat: 'app',

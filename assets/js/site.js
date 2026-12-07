@@ -144,7 +144,7 @@ window.renderWaLinks = (root = document) => $$('[data-wa-link]', root).forEach(a
 window.workCard = (p, i = 0) => `<a class="work-card reveal" style="--d:${(i % 3) * .08}s" href="case.html?p=${p.id}" data-cat="${p.cat}">
   <div class="media"><img src="${p.cover}" alt="${p.client}, ${p.title}" loading="lazy"><span class="chip">${CATS[p.cat]}</span><span class="go">${I.arrow}</span></div>
   <h3>${p.client}</h3><p>${p.summary}</p><span class="outcome">${p.outcome}</span></a>`;
-const FEATURED = ['localservice-web', 'picxel-app', 'tiara', 'veluguvani', 'bhaktitv', 'cashalert-brand', 'swagat'];
+const FEATURED = ['localservice-web', 'mist-salon', 'tiara', 'veluguvani', 'bhaktilok', 'localservice-brand', 'swagat'];
 $$('[data-work]').forEach(el => {
   const list = el.dataset.work === 'featured' ? FEATURED.map(id => PROJECTS.find(p => p.id === id)) : PROJECTS;
   /* Home and Design sliders: short text that fits two lines */

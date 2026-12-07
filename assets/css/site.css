@@ -884,13 +884,11 @@ img.img-missing{background:radial-gradient(circle at 30% 30%,rgba(14,134,220,.55
 /* Balanced client logos: marks by height, wordmarks by width */
 .logo-item{height:52px}
 .logo-item img{height:42px;width:auto;max-width:none}
-.logo-item img[src*="logo-bhakti"],.logo-item img[src*="logo-nijam"]{height:46px}
-.logo-item img[src*="logo-spacewire"]{height:auto;width:150px}
+.logo-item img[src*="logo-nijam"]{height:46px}
 .logo-item img[src*="logo-tiara"]{height:auto;width:118px}
-.logo-item img[src*="logo-picxel"]{height:auto;width:112px}
 .logo-item img[src*="logo-localservice"]{height:auto;width:118px}
 .logo-item img[src*="logo-swagat"]{height:auto;width:84px}
-@media (max-width:560px){.logo-item{height:40px}.logo-item img{height:32px}.logo-item img[src*="logo-bhakti"],.logo-item img[src*="logo-nijam"]{height:35px}.logo-item img[src*="logo-spacewire"]{width:112px;height:auto}.logo-item img[src*="logo-tiara"],.logo-item img[src*="logo-localservice"]{width:90px;height:auto}.logo-item img[src*="logo-picxel"]{width:86px;height:auto}.logo-item img[src*="logo-swagat"]{width:64px;height:auto}}
+@media (max-width:560px){.logo-item{height:40px}.logo-item img{height:32px}.logo-item img[src*="logo-nijam"]{height:35px}.logo-item img[src*="logo-tiara"],.logo-item img[src*="logo-localservice"]{width:90px;height:auto}.logo-item img[src*="logo-swagat"]{width:64px;height:auto}}
 .svc-media .mock-fade{background:#EEF1F8;object-position:65% center;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
 .svc-media:has(.mock-fade){background:#EEF1F8}
 .svc-media .mock-fade{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%);mask-image:linear-gradient(90deg,transparent 0,#000 5%);object-position:left center}

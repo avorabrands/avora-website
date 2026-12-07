@@ -79,17 +79,17 @@
     },
     {
       "source": "/case-study-bhaktitv",
-      "destination": "/case?p=bhaktitv",
+      "destination": "/work",
       "permanent": true
     },
     {
       "source": "/case-study-cashalert",
-      "destination": "/case?p=cashalert-app",
+      "destination": "/work",
       "permanent": true
     },
     {
       "source": "/case-study-cashalert-branding",
-      "destination": "/case?p=cashalert-brand",
+      "destination": "/work",
       "permanent": true
     },
     {
@@ -104,12 +104,12 @@
     },
     {
       "source": "/case-study-picxel",
-      "destination": "/case?p=picxel-app",
+      "destination": "/work",
       "permanent": true
     },
     {
       "source": "/case-study-picxel-branding",
-      "destination": "/case?p=picxel-brand",
+      "destination": "/work",
       "permanent": true
     },
     {
@@ -135,6 +135,18 @@
     {
       "source": "/case-study-thumbnails",
       "destination": "/case?p=thumbnails",
+      "permanent": true
+    },
+    {
+      "source": "/case",
+      "has": [
+        {
+          "type": "query",
+          "key": "p",
+          "value": "(cashalert-brand|cashalert-app|bhaktitv|picxel-brand|picxel-app)"
+        }
+      ],
+      "destination": "/work",
       "permanent": true
     }
   ],
