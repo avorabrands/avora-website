@@ -8,9 +8,9 @@ Static site: plain HTML + one CSS file + two JS files. No build step.
 | `index.html` | Home — hero, gifts & merch preview, services, work, process, reviews, founder, FAQ, quote form |
 | `design.html` | Design Studio — 6 services, packages, work, process, FAQ |
 | `print.html` | Print & Merch — best-seller prices, full catalogue (7 categories), process, FAQ |
-| `work.html` / `case.html?p=<id>` | 12 case studies (one template, content in `assets/js/data.js`) |
+| `work.html` / `case.html?p=<id>` | 12 case studies (one template, content in `assets/js/data.js`). The count "12" is also typed on Home, Design and Work: update it there when you add a project. |
 | `about.html` | Story, values, founders, team, milestones, locations |
-| `blog.html` / `post.html?p=<id>` | Insights page + 5 articles (Praveen's 2 removed, Vignesh's gifting checklist added) (bodies in `assets/js/posts-content.js`) |
+| `blog.html` / `post.html?p=<id>` | Insights page + 5 articles (bodies in `assets/js/posts-content.js`) |
 | `careers.html` | Culture, open roles, internship, application form |
 | `kids.html` | Avora Kids (kids store): playground (doodle → T-shirt/mug/frame/tote, name puzzle, storybook cover), age filters, 11 creative kits/personalised gifts (list in the page script), drawing-to-toy, folk art kits, parents section. Orders go as a WhatsApp list. |
 | `contact.html` | Quote form, contact cards, map, FAQ |
@@ -27,6 +27,7 @@ Quote forms (Home, Contact) email the enquiry and also open WhatsApp (+91 90194 
 - [ ] Design package contents (Starter Brand / Business Launch / Growth Partner)
 - [ ] Rewritten founder story on About matches Pavan's voice
 - [ ] Milestone dates on About (taken from case-study years)
+- [ ] "5.0 from 6 reviews on Google" on Home matches the Google profile (only 4 reviews are quoted in `data.js`)
 - [ ] Switch to a domain email (hello@avorabrands.in) in `data.js`
 
 ## Preview locally
@@ -53,5 +54,3 @@ Emails go through Web3Forms. The access key is `SITE.web3formsKey` in `assets/js
 
 ## Print catalogue prices
 Every product in the Print page catalogue shows an indicative price, unit and minimum quantity (the `PRICE` list in `print.html`). Prices were set slightly below typical 2026 Indian online print rates; the live-site prices (₹3 card, ₹19 letterhead, ₹50 brochure, ₹1,850 standee) are kept as they were. **Please review every price before going live.** Format: `name: [price per unit in ₹, unit, minimum qty, step]`.
-# avora-website
-# avora-website

@@ -47,7 +47,8 @@
     const fmt = d => new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
     document.title = `${p.title}, Avora Brands Insights`;
     document.querySelector('meta[name=description]').content = p.excerpt;
-    { const u = `https://www.avorabrands.in/post?p=${p.id}`; const c = document.createElement("link"); c.rel = "canonical"; c.href = u; document.head.appendChild(c); document.querySelector("meta[property=\"og:url\"]").content = u; }
+    { const u = `https://www.avorabrands.in/post?p=${p.id}`; const c = document.createElement("link"); c.rel = "canonical"; c.href = u; document.head.appendChild(c); document.querySelector("meta[property=\"og:url\"]").content = u;
+      const ld = document.createElement("script"); ld.type = "application/ld+json"; ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.excerpt, datePublished: p.date, image: "https://www.avorabrands.in/" + p.img, url: u, mainEntityOfPage: u, author: { "@type": "Person", name: p.author, jobTitle: p.role }, publisher: { "@type": "Organization", "@id": "https://www.avorabrands.in/#organization", name: "Avora Brands", logo: { "@type": "ImageObject", url: "https://www.avorabrands.in/images/favicon-512.png" } } }); document.head.appendChild(ld); }
     const url = location.href;
     document.getElementById('post').innerHTML = `
     <section class="page-hero" style="padding-bottom:130px">
