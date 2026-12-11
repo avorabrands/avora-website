@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pay Avora Brands | Secure Online Payment</title>
+<meta name="description" content="Pay Avora Brands securely online by UPI, card, net banking or wallet through Razorpay.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://www.avorabrands.in/pay">
+<meta name="theme-color" content="#061226">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png?v=3">
+<link rel="apple-touch-icon" href="/images/favicon-512.png?v=3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .pay-wrap{max-width:640px;margin:0 auto}
+  .pay-amount{position:relative}
+  .pay-amount span{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-weight:700;color:var(--muted)}
+  .pay-amount .input{padding-left:38px;font-size:20px;font-weight:700}
+  .pay-test{display:none;margin-bottom:18px;padding:12px 16px;border-radius:12px;background:#FFF6DD;color:#7A5200;font-size:14px;font-weight:600}
+  .pay-test.on{display:block}
+  .pay-done{display:none;text-align:center}
+  .pay-done.on{display:block}
+  .pay-done .tick{width:64px;height:64px;margin:0 auto 16px;border-radius:50%;display:grid;place-items:center;background:rgba(46,204,113,.14);color:#1B7F45;font-size:32px;font-weight:800}
+  .pay-done code{display:inline-block;margin-top:8px;padding:6px 10px;border-radius:8px;background:var(--bg);font-size:14px}
+  .pay-methods{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .pay-methods span{padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:13px;font-weight:600}
+  .form button[disabled]{opacity:.6;pointer-events:none}
+</style>
+</head>
+<body data-page="pay" class="dark-top">
+<div data-header></div>
+<main>
+  <section class="page-hero" style="padding-bottom:124px">
+    <div class="stars"></div>
+    <div class="container on-dark">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Pay</span></nav>
+      <span class="chip reveal"><span class="dot"></span> Secured by Razorpay</span>
+      <h1 class="h-display mt-24" data-split>Make a <span class="serif gold-text">payment.</span></h1>
+      <p class="lead reveal" style="--d:.35s">Pay an invoice, an advance or an order by UPI, card, net banking or wallet. You get a payment ID on screen and a receipt from Razorpay.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;margin-top:-80px;position:relative;z-index:3">
+    <div class="container pay-wrap">
+      <div class="panel reveal" style="box-shadow:var(--shadow-lg)">
+        <div class="pay-test" id="payTest">Test mode: no real money moves. Use Razorpay's test cards or test UPI ID.</div>
+
+        <form class="form" id="payForm" novalidate>
+          <span class="eyebrow">Payment details</span>
+          <h2 class="h3 mt-8">How much are you paying?</h2>
+          <div class="field mt-24"><label for="p-amount">Amount <span class="req">*</span></label>
+            <div class="pay-amount"><span>₹</span><input class="input" id="p-amount" name="amount" type="number" inputmode="decimal" min="1" max="500000" step="0.01" required placeholder="0"></div></div>
+          <div class="field"><label for="p-for">Paying for</label><input class="input" id="p-for" name="purpose" maxlength="120" placeholder="Invoice number, order or project name"></div>
+          <div class="row2">
+            <div class="field"><label for="p-name">Name <span class="req">*</span></label><input class="input" id="p-name" name="name" required autocomplete="name" maxlength="80" placeholder="Your name"></div>
+            <div class="field"><label for="p-phone">Phone <span class="req">*</span></label><input class="input" id="p-phone" name="phone" type="tel" required autocomplete="tel" maxlength="20" placeholder="+91"></div>
+          </div>
+          <div class="field"><label for="p-email">Email</label><input class="input" id="p-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="For your receipt (optional)"></div>
+          <button class="btn btn--gold" type="submit" id="payBtn">Pay securely <i data-i="arrow"></i></button>
+          <div class="pay-methods" aria-label="Accepted payment methods"><span>UPI</span><span>Cards</span><span>Net banking</span><span>Wallets</span></div>
+          <p class="form-note mt-16">🔒 Payments are processed by Razorpay. Avora Brands never sees your card or bank details.</p>
+          <div class="form-ok" id="payMsg" role="status"></div>
+        </form>
+
+        <div class="pay-done" id="payDone" role="status">
+          <div class="tick">✓</div>
+          <h2 class="h3">Payment received</h2>
+          <p class="mt-8">Thank you! Please keep this payment ID for your records.</p>
+          <code id="payId"></code>
+          <div class="btn-row mt-24" style="justify-content:center"><a class="btn btn--gold" href="#" id="payWa">Send receipt on WhatsApp</a><a class="btn btn--ghost-dark" href="index.html">Back to home</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const form = $('#payForm'), btn = $('#payBtn'), msg = $('#payMsg');
+  const q = new URLSearchParams(location.search);
+  // Payment links: /pay?amount=2500&for=Invoice%20AV-104
+  if (q.get('amount')) form.amount.value = q.get('amount');
+  if (q.get('for')) form.purpose.value = q.get('for').slice(0, 120);
+
+  const say = (text, err) => { msg.textContent = text; msg.classList.toggle('is-err', !!err); msg.style.display = text ? 'block' : 'none'; };
+  const busy = on => { btn.disabled = on; btn.firstChild.textContent = on ? 'Opening payment… ' : 'Pay securely '; };
+  const post = (url, data) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+    .then(async r => ({ ok: r.ok, data: await r.json().catch(() => ({})) }));
+
+  function done(paymentId, d) {
+    form.style.display = 'none';
+    $('#payTest').classList.remove('on');
+    $('#payId').textContent = paymentId;
+    $('#payWa').href = wa(`Hi Avora! I just paid ₹${d.amount}${d.purpose ? ' for ' + d.purpose : ''}. Payment ID: ${paymentId}. Name: ${d.name}.`);
+    $('#payWa').target = '_blank'; $('#payWa').rel = 'noopener';
+    $('#payDone').classList.add('on');
+    $('#payDone').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault(); say('');
+    const d = Object.fromEntries(new FormData(form));
+    d.amount = Number(d.amount);
+    if (!(d.amount >= 1 && d.amount <= 500000)) return say('Enter an amount between ₹1 and ₹5,00,000.', true), form.amount.focus();
+    if (!d.name.trim()) return say('Please enter your name.', true), form.name.focus();
+    if (!/^[+\d][\d\s-]{6,}$/.test(d.phone.trim())) return say('Please enter a valid phone number.', true), form.phone.focus();
+    if (!window.Razorpay) return say('The payment window could not load. Check your connection and try again.', true);
+
+    busy(true);
+    try {
+      const { ok, data: o } = await post('/api/create-order', d);
+      if (!ok) throw new Error(o.error || 'Could not start the payment.');
+      $('#payTest').classList.toggle('on', !!o.test);
+      const rzp = new Razorpay({
+        key: o.keyId, order_id: o.orderId, amount: o.amount, currency: o.currency,
+        name: 'Avora Brands', description: d.purpose || 'Payment to Avora Brands',
+        image: location.origin + '/images/favicon-512.png',
+        prefill: { name: d.name, email: d.email, contact: d.phone },
+        notes: { purpose: d.purpose || '' },
+        theme: { color: '#0B68AB' },
+        modal: { ondismiss: () => { busy(false); say('Payment cancelled. You can try again when ready.', true); } },
+        handler: async r => {
+          say('Confirming your payment…');
+          const { ok: v } = await post('/api/verify-payment', r);
+          busy(false);
+          if (v) done(r.razorpay_payment_id, d);
+          else say(`We couldn't confirm this payment automatically. Please WhatsApp us your payment ID: ${r.razorpay_payment_id}`, true);
+        }
+      });
+      rzp.on('payment.failed', r => { busy(false); say(`Payment failed: ${(r.error && r.error.description) || 'please try again'}. If money was debited, WhatsApp us and we will check it.`, true); });
+      rzp.open();
+    } catch (err) {
+      busy(false); say(err.message || 'Something went wrong. Please try again.', true);
+    }
+  });
+})();
+</script>
+</body>
+</html>

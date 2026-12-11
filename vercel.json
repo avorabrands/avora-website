@@ -152,7 +152,7 @@
   ],
   "headers": [
     {
-      "source": "/((?!assets|images|.*\\..*).*)",
+      "source": "/((?!assets|images|api/|.*\\..*).*)",
       "headers": [
         {
           "key": "Content-Type",
