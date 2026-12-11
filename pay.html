@@ -68,9 +68,9 @@
         <div class="pay-done" id="payDone" role="status">
           <div class="tick">✓</div>
           <h2 class="h3">Payment received</h2>
-          <p class="mt-8">Thank you! Please keep this payment ID for your records.</p>
+          <p class="mt-8">Thank you! Download your invoice below and keep it for your records.</p>
           <code id="payId"></code>
-          <div class="btn-row mt-24" style="justify-content:center"><a class="btn btn--gold" href="#" id="payWa">Send receipt on WhatsApp</a><a class="btn btn--ghost-dark" href="index.html">Back to home</a></div>
+          <div class="btn-row mt-24" style="justify-content:center"><button class="btn btn--gold" type="button" id="payInv" hidden>Download invoice (PDF) <i data-i="arrow"></i></button><a class="btn btn--ghost-dark" href="#" id="payWa">Send receipt on WhatsApp</a><a class="btn btn--ghost-dark" href="index.html">Back to home</a></div>
         </div>
       </div>
     </div>
@@ -95,8 +95,22 @@
   const post = (url, data) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
     .then(async r => ({ ok: r.ok, data: await r.json().catch(() => ({})) }));
 
-  function done(paymentId, d) {
+  function done(paymentId, d, inv) {
     form.style.display = 'none';
+    const invBtn = $('#payInv');
+    if (inv) {
+      invBtn.hidden = false;
+      const get = async () => {
+        invBtn.disabled = true;
+        try {
+          const { downloadInvoice } = await import('/assets/js/invoice.js');
+          await downloadInvoice(inv, { name: 'Avora Brands', address: SITE.address, phone: SITE.phone, email: SITE.email, gstin: SITE.gstin });
+        } catch (e) { console.error(e); alert('Could not create the invoice. Please WhatsApp us your payment ID and we will send it.'); }
+        invBtn.disabled = false;
+      };
+      invBtn.onclick = get;
+      get(); // download straight away; the button stays for a second copy
+    }
     $('#payTest').classList.remove('on');
     $('#payId').textContent = paymentId;
     $('#payWa').href = wa(`Hi Avora! I just paid ₹${d.amount}${d.purpose ? ' for ' + d.purpose : ''}. Payment ID: ${paymentId}. Name: ${d.name}.`);
@@ -129,9 +143,9 @@
         modal: { ondismiss: () => { busy(false); say('Payment cancelled. You can try again when ready.', true); } },
         handler: async r => {
           say('Confirming your payment…');
-          const { ok: v } = await post('/api/verify-payment', r);
+          const { ok: v, data: vd } = await post('/api/verify-payment', r);
           busy(false);
-          if (v) done(r.razorpay_payment_id, d);
+          if (v) done(r.razorpay_payment_id, d, vd.invoice);
           else say(`We couldn't confirm this payment automatically. Please WhatsApp us your payment ID: ${r.razorpay_payment_id}`, true);
         }
       });

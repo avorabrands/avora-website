@@ -11,6 +11,8 @@ window.SITE = {
   email: 'hello.avorabrands@gmail.com', // TODO: switch to hello@avorabrands.in once the domain inbox is live (also update the JSON-LD email in index.html and contact.html)
   address: 'HSR Layout, Bengaluru, Karnataka 560102',
   addressMadanapalle: 'Kuravanka, Madanapalle, Andhra Pradesh',
+  // GST number for invoices. Leave empty if not GST-registered; invoices then show no GSTIN.
+  gstin: '',
   hours: 'Mon – Sat · 9:00 AM – 6:00 PM',
   instagram: 'https://www.instagram.com/avorabrands',
   linkedin: 'https://www.linkedin.com/company/124923992/',
