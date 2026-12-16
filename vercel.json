@@ -3,8 +3,18 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/print",
+      "destination": "https://print.avorabrands.in",
+      "permanent": true
+    },
+    {
+      "source": "/print.html",
+      "destination": "https://print.avorabrands.in",
+      "permanent": true
+    },
+    {
       "source": "/diwali",
-      "destination": "/print",
+      "destination": "https://print.avorabrands.in",
       "permanent": false
     },
     {
@@ -24,7 +34,7 @@
     },
     {
       "source": "/print-services",
-      "destination": "/print",
+      "destination": "https://print.avorabrands.in",
       "permanent": true
     },
     {
@@ -59,17 +69,17 @@
     },
     {
       "source": "/product-roundneck-tshirt",
-      "destination": "/print",
+      "destination": "https://print.avorabrands.in",
       "permanent": true
     },
     {
       "source": "/product-polo-tshirt",
-      "destination": "/print",
+      "destination": "https://print.avorabrands.in",
       "permanent": true
     },
     {
       "source": "/product-combo-kit",
-      "destination": "/print",
+      "destination": "https://print.avorabrands.in",
       "permanent": true
     },
     {
