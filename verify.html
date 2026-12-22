@@ -28,6 +28,7 @@
   .vf-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
   .vf-badge.ok{background:#E3F6EA;color:#13703A}
   .vf-badge.no{background:#FDE8EB;color:#B3263A}
+  .vf-badge.wip{background:#FFF3D6;color:#7A5200}
   .vf-badge svg{width:18px;height:18px}
   .vf-name{font:800 clamp(28px,4vw,40px)/1.1 Manrope,sans-serif;color:var(--navy-950);margin:18px 0 6px}
   .vf-sub{color:#5B6478;font-size:16px}
@@ -85,6 +86,18 @@
       out.innerHTML = `<div class="vf-card vf-empty" style="max-width:640px"><span class="vf-badge no">${noIc} Not found</span>
         <h2 class="h3" style="margin-top:16px">We couldn't find “${esc(id)}”.</h2>
         <p>Check the ID printed under the QR code on the certificate and try again. If it still doesn't match, email <a href="mailto:${SITE.email}">${SITE.email}</a> and we'll confirm it for you.</p></div>`;
+    } else if (c.status === 'in-progress') {
+      out.innerHTML = `<div class="vf-card" style="max-width:720px"><span class="vf-badge wip">Internship in progress</span>
+          <h2 class="vf-name">${esc(c.name)}</h2>
+          <p class="vf-sub">${esc(c.role)} · ${esc(c.institution)}</p>
+          <dl class="vf-dl">
+            <div><dt>Reference ID</dt><dd>${esc(c.id)}</dd></div>
+            <div><dt>Certificate</dt><dd>Not issued yet</dd></div>
+            <div><dt>Started</dt><dd>${esc(c.from)}</dd></div>
+            <div><dt>Expected to end</dt><dd>${esc(c.to)}</dd></div>
+            <div class="full"><dt>Focus</dt><dd>${esc(c.focus)}</dd></div>
+          </dl>
+          <p class="vf-note">This internship with Avora Brands has not been completed yet. A completion certificate with this ID is not valid until this page shows it as verified.</p></div>`;
     } else {
       out.innerHTML = `<div class="vf-wrap">
         <div class="vf-card"><span class="vf-badge ok">${okIc} Verified, issued by Avora Brands</span>

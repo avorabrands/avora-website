@@ -275,7 +275,9 @@ window.JOBS = [
 
 /* ---------- Issued certificates (shown on /verify) ----------
    To add one: copy an entry, change the fields, and put the certificate image in images/.
-   `aliases` are extra IDs that also work, e.g. the short ID used inside the QR link. */
+   `aliases` are extra IDs that also work, e.g. the short ID used inside the QR link.
+   While an internship is still running, set status: 'in-progress' and leave out issued, image and signatories.
+   When it is completed, remove status and fill those in. */
 window.CERTIFICATES = [
   {
     id: 'AVORA-BA-2026-001',
@@ -292,5 +294,16 @@ window.CERTIFICATES = [
       { name: 'Reddy Pavan M.', title: 'Founder & Managing Director' },
       { name: 'Praveen Devarakonda', title: 'Co Founder & Technical Lead' }
     ]
+  },
+  {
+    id: 'AVORA-IOT-2026-001',
+    aliases: ['AB-IOT-001'],
+    status: 'in-progress',
+    name: 'Arcot Reddy Hemanth',
+    role: 'IoT Intern',
+    institution: 'Viswam Engineering College',
+    from: '30 November 2026',
+    to: '30 March 2027',
+    focus: 'IoT device programming, sensor integration and circuit prototyping'
   }
 ];
