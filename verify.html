@@ -23,26 +23,30 @@
   .vf-form input{flex:1 1 240px;min-width:0;padding:15px 18px;border-radius:14px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font:600 16px/1 Inter,sans-serif;letter-spacing:.02em}
   .vf-form input::placeholder{color:#8993AD;font-weight:500}
   .vf-form input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(14,134,220,.2)}
-  .vf-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start}
-  .vf-card{border-radius:24px;padding:34px;background:#fff;border:1px solid rgba(10,35,68,.1);box-shadow:0 24px 60px -30px rgba(10,35,68,.35)}
-  .vf-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
-  .vf-badge.ok{background:#E3F6EA;color:#13703A}
-  .vf-badge.no{background:#FDE8EB;color:#B3263A}
-  .vf-badge.wip{background:#FFF3D6;color:#7A5200}
-  .vf-badge svg{width:18px;height:18px}
-  .vf-name{font:800 clamp(28px,4vw,40px)/1.1 Manrope,sans-serif;color:var(--navy-950);margin:18px 0 6px}
-  .vf-sub{color:#5B6478;font-size:16px}
-  .vf-dl{display:grid;grid-template-columns:1fr 1fr;gap:18px 24px;margin-top:26px;padding-top:24px;border-top:1px solid rgba(10,35,68,.1)}
-  .vf-dl dt{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep)}
-  .vf-dl dd{margin:4px 0 0;font-weight:600;color:var(--navy-950)}
-  .vf-dl .full{grid-column:1/3}
-  .vf-sign{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid rgba(10,35,68,.1);font-size:14px;color:#5B6478}
-  .vf-sign b{display:block;color:var(--navy-950);font-size:15px}
-  .vf-img{border-radius:18px;overflow:hidden;border:1px solid rgba(10,35,68,.12);box-shadow:0 24px 60px -30px rgba(10,35,68,.4);background:#fff}
-  .vf-img img{display:block;width:100%;height:auto}
-  .vf-note{margin-top:16px;font-size:14px;color:#5B6478}
-  .vf-empty p{color:#5B6478;margin-top:10px}
-  @media (max-width:900px){.vf-wrap{grid-template-columns:1fr}.vf-dl{grid-template-columns:1fr}.vf-dl .full{grid-column:auto}}
+  #result{padding:64px 0 96px;scroll-margin-top:60px}
+  .vf-card{max-width:760px;margin:0 auto;border-radius:20px;overflow:hidden;background:#fff;border:1px solid rgba(10,35,68,.12);border-top:6px solid var(--navy-900);box-shadow:0 24px 60px -30px rgba(10,35,68,.35)}
+  .vf-head{display:flex;align-items:center;gap:20px;padding:28px 32px;border-bottom:1px solid rgba(10,35,68,.1)}
+  .vf-head h2{font-size:clamp(23px,3vw,30px);line-height:1.2;letter-spacing:-.01em}
+  .vf-head p{margin-top:4px;font-size:16px;line-height:1.5;color:#4A5468}
+  .vf-seal{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;color:#fff}
+  .vf-seal svg{width:36px;height:36px}
+  .vf-ok .vf-head{background:#EFF9F2}.vf-ok h2{color:#13703A}.vf-ok .vf-seal{background:#178A46}
+  .vf-wip .vf-head{background:#FFF8E6}.vf-wip h2{color:#7A5200}.vf-wip .vf-seal{background:#B87A00}
+  .vf-no .vf-head{background:#FDF0F2}.vf-no h2{color:#B3263A}.vf-no .vf-seal{background:#C8364B}
+  .vf-body{padding:28px 32px 30px}
+  .vf-msg{margin-bottom:24px;padding:20px 22px;border-radius:12px;background:var(--blue-soft);border-left:5px solid var(--blue);color:#2C3B55;font-size:16px;line-height:1.6}
+  .vf-msg h3{margin-bottom:4px;font-size:21px;line-height:1.3;color:var(--navy-900)}
+  .vf-table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+  .vf-table th,.vf-table td{padding:14px 18px;border:1px solid rgba(10,35,68,.13);text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  .vf-table th{width:36%;background:#F4F8FC;font-weight:600;color:var(--navy-900)}
+  .vf-table td{color:var(--ink)}
+  .vf-pill{display:inline-block;padding:4px 14px;border-radius:999px;font-weight:600;font-size:15px}
+  .vf-ok .vf-pill{background:#DDF4E5;color:#13703A}.vf-wip .vf-pill{background:#FFEFC7;color:#7A5200}
+  .vf-sig+.vf-sig{margin-top:10px}
+  .vf-sig span{display:block;font-size:14px;color:#5B6478}
+  .vf-note{margin-top:20px;font-size:14.5px;line-height:1.6;color:#5B6478;text-align:center}
+  .vf-no p a{color:var(--blue);text-decoration:underline}
+  @media (max-width:760px){#result{padding:32px 0 64px}.vf-head{gap:14px;padding:22px 18px}.vf-seal{width:56px;height:56px}.vf-seal svg{width:28px;height:28px}.vf-body{padding:18px 16px 24px}.vf-msg{padding:16px}.vf-table{font-size:15px}.vf-table th,.vf-table td{padding:12px}}
 </style>
 </head>
 <body data-page="verify" class="dark-top">
@@ -78,42 +82,46 @@
   const okIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
   const noIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
 
+  const waitIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  const card = (kind, icon, title, text, body = '') => `<div class="vf-card vf-${kind}">
+      <div class="vf-head"><span class="vf-seal" aria-hidden="true">${icon}</span><div><h2>${title}</h2><p>${text}</p></div></div>
+      ${body && `<div class="vf-body">${body}</div>`}</div>`;
+  // Rows are [label, html]; escape values before passing them in.
+  const table = rows => `<table class="vf-table"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
+
   function show(id) {
     if (!id) { sec.hidden = true; return; }
     const c = find(id);
+    const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
     sec.hidden = false;
     if (!c) {
-      out.innerHTML = `<div class="vf-card vf-empty" style="max-width:640px"><span class="vf-badge no">${noIc} Not found</span>
-        <h2 class="h3" style="margin-top:16px">We couldn't find “${esc(id)}”.</h2>
-        <p>Check the ID printed under the QR code on the certificate and try again. If it still doesn't match, email <a href="mailto:${SITE.email}">${SITE.email}</a> and we'll confirm it for you.</p></div>`;
+      out.innerHTML = card('no', noIc, 'Certificate not found', `We have no record of “${esc(id)}”. Check the ID printed under the QR code and try again. If it still doesn't match, email <a href="mailto:${SITE.email}">${SITE.email}</a> and we'll check it for you.`);
     } else if (c.status === 'in-progress') {
-      out.innerHTML = `<div class="vf-card" style="max-width:720px"><span class="vf-badge wip">Internship in progress</span>
-          <h2 class="vf-name">${esc(c.name)}</h2>
-          <p class="vf-sub">${esc(c.role)} · ${esc(c.institution)}</p>
-          <dl class="vf-dl">
-            <div><dt>Reference ID</dt><dd>${esc(c.id)}</dd></div>
-            <div><dt>Certificate</dt><dd>Not issued yet</dd></div>
-            <div><dt>Started</dt><dd>${esc(c.from)}</dd></div>
-            <div><dt>Expected to end</dt><dd>${esc(c.to)}</dd></div>
-            <div class="full"><dt>Focus</dt><dd>${esc(c.focus)}</dd></div>
-          </dl>
-          <p class="vf-note">This internship with Avora Brands has not been completed yet. A completion certificate with this ID is not valid until this page shows it as verified.</p></div>`;
+      out.innerHTML = card('wip', waitIc, 'Internship in progress', 'This intern is on our records. The completion certificate has not been issued yet.',
+        table([
+          ['Intern name', esc(c.name)],
+          ['Reference ID', esc(c.id)],
+          ['Role', esc(c.role)],
+          ['College', esc(c.institution)],
+          ['Started', esc(c.from)],
+          ['Expected to end', esc(c.to)],
+          ['Focus', esc(c.focus)],
+          ['Internship status', '<span class="vf-pill">In progress</span>']
+        ]) + `<p class="vf-note">A completion certificate with this ID is not valid until this page shows it as verified.<br>Checked on ${today}</p>`);
     } else {
-      out.innerHTML = `<div class="vf-wrap">
-        <div class="vf-card"><span class="vf-badge ok">${okIc} Verified, issued by Avora Brands</span>
-          <h2 class="vf-name">${esc(c.name)}</h2>
-          <p class="vf-sub">${esc(c.role)} · ${esc(c.institution)}</p>
-          <dl class="vf-dl">
-            <div><dt>Certificate ID</dt><dd>${esc(c.id)}</dd></div>
-            <div><dt>Date of issue</dt><dd>${esc(c.issued)}</dd></div>
-            <div class="full"><dt>Internship duration</dt><dd>${esc(c.from)} – ${esc(c.to)}</dd></div>
-            <div class="full"><dt>Focus</dt><dd>${esc(c.focus)}</dd></div>
-          </dl>
-          <div class="vf-sign">${c.signatories.map(s => `<div><b>${esc(s.name)}</b>${esc(s.title)}</div>`).join('')}</div>
-        </div>
-        <div><div class="vf-img"><img src="${esc(c.image)}" alt="Internship certificate of ${esc(c.name)}" loading="lazy"></div>
-          <p class="vf-note">Compare the certificate you were given with the one above. They should match exactly.</p></div>
-      </div>`;
+      out.innerHTML = card('ok', okIc, 'Certificate verified', 'This internship certificate is genuine and on our records.',
+        `<div class="vf-msg"><h3>Congratulations, ${esc(c.name)}!</h3><p>You have successfully completed your internship with Avora Brands as a <b>${esc(c.role)}</b>. We wish you success in your career ahead.</p></div>` +
+        table([
+          ['Intern name', esc(c.name)],
+          ['Certificate ID', esc(c.id)],
+          ['Role', esc(c.role)],
+          ['College', esc(c.institution)],
+          ['Duration', `${esc(c.from)} to ${esc(c.to)}`],
+          ['Focus', esc(c.focus)],
+          ['Date of issue', esc(c.issued)],
+          ['Signed by', c.signatories.map(s => `<div class="vf-sig">${esc(s.name)}<span>${esc(s.title)}</span></div>`).join('')],
+          ['Internship status', '<span class="vf-pill">Completed</span>']
+        ]) + `<p class="vf-note">The name, ID and dates here should match the certificate you were given.<br>Issued by Avora Brands · Checked on ${today}</p>`);
     }
     sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

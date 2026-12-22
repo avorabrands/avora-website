@@ -274,9 +274,9 @@ window.JOBS = [
 ];
 
 /* ---------- Issued certificates (shown on /verify) ----------
-   To add one: copy an entry, change the fields, and put the certificate image in images/.
+   To add one: copy an entry and change the fields.
    `aliases` are extra IDs that also work, e.g. the short ID used inside the QR link.
-   While an internship is still running, set status: 'in-progress' and leave out issued, image and signatories.
+   While an internship is still running, set status: 'in-progress' and leave out issued and signatories.
    When it is completed, remove status and fill those in. */
 window.CERTIFICATES = [
   {
@@ -289,9 +289,24 @@ window.CERTIFICATES = [
     to: '20 October 2026',
     issued: '20 October 2026',
     focus: 'Business analysis and market research',
-    image: 'images/cert-AVORA-BA-2026-001.webp',
     signatories: [
       { name: 'Reddy Pavan M.', title: 'Founder & Managing Director' },
+      { name: 'Praveen Devarakonda', title: 'Co Founder & Technical Lead' }
+    ]
+  },
+  {
+    id: 'AVORA-DM-2026-001',
+    aliases: ['AB-DM-001'],
+    name: 'Kopala Sahithi',
+    role: 'Digital Marketing Intern',
+    institution: 'Siddartha Institute of Science and Technology',
+    from: '22 July 2026',
+    to: '22 October 2026',
+    issued: '22 October 2026',
+    focus: 'Digital marketing, social media management and content creation',
+    signatories: [
+      { name: 'Reddy Pavan M.', title: 'Founder & Managing Director' },
+      { name: 'Namratha E', title: 'Co-Founder & Creative Director' },
       { name: 'Praveen Devarakonda', title: 'Co Founder & Technical Lead' }
     ]
   },
