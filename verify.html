@@ -89,6 +89,10 @@
   // Rows are [label, html]; escape values before passing them in.
   const table = rows => `<table class="vf-table"><tbody>${rows.map(([k, v]) => `<tr><th scope="row">${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
 
+  // An in-progress record with verifyOn becomes verified on that date, India time.
+  const inProgress = c => c.status === 'in-progress' &&
+    !(c.verifyOn && Date.now() >= Date.parse(c.verifyOn + 'T00:00:00+05:30'));
+
   function show(id) {
     if (!id) { sec.hidden = true; return; }
     const c = find(id);
@@ -96,7 +100,7 @@
     sec.hidden = false;
     if (!c) {
       out.innerHTML = card('no', noIc, 'Certificate not found', `We have no record of “${esc(id)}”. Check the ID printed under the QR code and try again. If it still doesn't match, email <a href="mailto:${SITE.email}">${SITE.email}</a> and we'll check it for you.`);
-    } else if (c.status === 'in-progress') {
+    } else if (inProgress(c)) {
       out.innerHTML = card('wip', waitIc, 'Internship in progress', 'This intern is on our records. The completion certificate has not been issued yet.',
         table([
           ['Intern name', esc(c.name)],
@@ -110,7 +114,7 @@
         ]) + `<p class="vf-note">A completion certificate with this ID is not valid until this page shows it as verified.<br>Checked on ${today}</p>`);
     } else {
       out.innerHTML = card('ok', okIc, 'Certificate verified', 'This internship certificate is genuine and on our records.',
-        `<div class="vf-msg"><h3>Congratulations, ${esc(c.name)}!</h3><p>You have successfully completed your internship with Avora Brands as a <b>${esc(c.role)}</b>. We wish you success in your career ahead.</p></div>` +
+        `<div class="vf-msg"><h3>Congratulations, ${esc(c.name)}!</h3><p>You have successfully completed your internship with Avora Brands as ${/^[aeiou]/i.test(c.role) ? 'an' : 'a'} <b>${esc(c.role)}</b>. We wish you success in your career ahead.</p></div>` +
         table([
           ['Intern name', esc(c.name)],
           ['Certificate ID', esc(c.id)],

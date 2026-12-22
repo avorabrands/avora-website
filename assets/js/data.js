@@ -276,8 +276,9 @@ window.JOBS = [
 /* ---------- Issued certificates (shown on /verify) ----------
    To add one: copy an entry and change the fields.
    `aliases` are extra IDs that also work, e.g. the short ID used inside the QR link.
-   While an internship is still running, set status: 'in-progress' and leave out issued and signatories.
-   When it is completed, remove status and fill those in. */
+   While an internship is still running, set status: 'in-progress'. With verifyOn: 'YYYY-MM-DD' (plus issued
+   and signatories) the page switches to verified by itself on that date, India time.
+   If the intern leaves early or the dates change, remove or change verifyOn before then. */
 window.CERTIFICATES = [
   {
     id: 'AVORA-BA-2026-001',
@@ -314,11 +315,16 @@ window.CERTIFICATES = [
     id: 'AVORA-IOT-2026-001',
     aliases: ['AB-IOT-001'],
     status: 'in-progress',
+    verifyOn: '2027-03-30',
     name: 'Arcot Reddy Hemanth',
     role: 'IoT Intern',
     institution: 'Viswam Engineering College',
     from: '30 November 2026',
     to: '30 March 2027',
-    focus: 'IoT device programming, sensor integration and circuit prototyping'
+    issued: '30 March 2027',
+    focus: 'IoT device programming, sensor integration and circuit prototyping',
+    signatories: [
+      { name: 'Praveen Devarakonda', title: 'Co Founder & Technical Lead' }
+    ]
   }
 ];
