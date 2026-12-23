@@ -92,8 +92,13 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head)}
 @media (max-width:640px){.announce{font-size:12.5px}.announce .hide-sm{display:none}}
 
 /* ---------- Avora Print button in the header ---------- */
-.btn--print{--bg:#D9480F}
+.btn--print{--bg:#FFF1E6;--fg:#B93A08;border:2px solid #F26A1B;overflow:hidden;animation:print-glow 2.8s ease-out infinite}
+.btn--print::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 32%,rgba(255,160,90,.55) 44%,#fff 50%,rgba(255,160,90,.55) 56%,transparent 68%);transform:translateX(-110%);animation:print-shine 2.8s ease-in-out infinite;z-index:-1}
+.btn--print:hover{--bg:#FFE2CC}
 .btn--print:hover svg{transform:none}
+@keyframes print-shine{0%{transform:translateX(-110%)}45%,100%{transform:translateX(110%)}}
+@keyframes print-glow{0%,30%{box-shadow:0 0 0 0 rgba(242,106,27,.55)}80%,100%{box-shadow:0 0 0 9px rgba(242,106,27,0)}}
+@media (prefers-reduced-motion:reduce){.btn--print,.btn--print::after{animation:none}}
 @media (max-width:700px){.btn--print .full{display:none}}
 @media (max-width:560px){.nav-cta .btn--print{height:46px;padding:0 15px;gap:7px}}
 @media (max-width:350px){.nav-cta .btn--print{width:46px;padding:0}.btn--print>span{display:none}}
