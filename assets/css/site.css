@@ -91,31 +91,12 @@ h1,h2,h3,h4,h5,h6{font-family:var(--font-head)}
 .announce a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 @media (max-width:640px){.announce{font-size:12.5px}.announce .hide-sm{display:none}}
 
-/* ---------- site cards above the navbar ---------- */
-.site-cards{position:relative;z-index:51;background:#fff}
-.site-cards .container{display:flex;gap:12px;padding-top:10px;padding-bottom:10px}
-.site-card{display:flex;align-items:center;gap:12px;min-width:190px;height:54px;padding:0 20px;border-radius:16px;background:#EFF1F4;color:var(--ink);font:700 16px/1.15 var(--font-head);transition:background .2s}
-.site-card:hover{background:#E2E7ED}
-.site-card-ic{flex:none;display:grid;place-items:center}
-.site-card-ic svg{width:26px;height:26px}
-.site-card-ic img{width:38px;height:auto}
-.is-print .site-card-ic{color:#D9480F}
-.is-setup .site-card-ic{color:#13803F}
-.is-kids .site-card-ic{color:#D63E73}
-.site-card[aria-current]{background:var(--blue);color:#fff}
-.site-card[aria-current] .site-card-ic{color:#fff}
-.site-card[aria-current] img{filter:brightness(0) invert(1)}
-.site-switch,.site-panel{display:none}
-@media (max-width:860px){
-  .site-cards{display:none}
-  .site-header .nav{position:relative}
-  .site-switch{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 13px;border-radius:999px;background:var(--blue);color:#fff;font:700 13px/1 var(--font-head)}
-  .site-switch svg{width:18px;height:18px;flex:none}
-  .site-panel.open{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:absolute;left:16px;right:16px;top:calc(100% - 4px);padding:10px;border-radius:20px;background:#fff;box-shadow:var(--shadow-lg),0 0 0 1px var(--line)}
-  .site-panel .site-card{min-width:0;flex-direction:column;justify-content:center;gap:8px;height:88px;padding:0 6px;font-size:14px}
-  .site-panel .site-card-ic{height:26px}
-}
-@media (max-width:350px){.site-switch{width:46px;padding:0}.site-switch span{display:none}}
+/* ---------- Avora Print button in the header ---------- */
+.btn--print{--bg:#D9480F}
+.btn--print:hover svg{transform:none}
+@media (max-width:700px){.btn--print .full{display:none}}
+@media (max-width:560px){.nav-cta .btn--print{height:46px;padding:0 15px;gap:7px}}
+@media (max-width:350px){.nav-cta .btn--print{width:46px;padding:0}.btn--print>span{display:none}}
 
 /* ---------- header ---------- */
 [data-header],[data-footer]{display:contents} /* let the sticky header stick to the page, not its wrapper */
