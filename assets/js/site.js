@@ -63,15 +63,25 @@ function header() {
           <a href="kids.html"><span class="ic kids">${I.palette}</span><span><strong>Avora Kids <em class="new-tag">New</em></strong><small>Creative kits, folk art & gifts made from kids' imagination</small></span></a>
         </div></li>`
     : `<li><a href="${n.href}" class="${n.cls || ''}" ${page === n.key ? 'aria-current="page"' : ''}>${n.label}</a></li>`).join('');
+  /* Avora sites: cards above the navbar, or one button beside the hamburger on mobile */
+  const sites = [
+    { href: 'index.html', label: 'Avora Brands', ic: '<img src="images/logo-mark.webp" alt="" width="412" height="240">', on: !['bsetup', 'kids'].includes(page) },
+    { href: 'https://print.avorabrands.in', label: 'Avora Print', ic: I.printer, cls: 'is-print' },
+    { href: 'business-setup', label: 'Business Setup', ic: I.shield, cls: 'is-setup', on: page === 'bsetup' },
+    { href: 'kids.html', label: 'Avora Kids', ic: I.palette, cls: 'is-kids', on: page === 'kids' }
+  ].map(c => `<a class="site-card ${c.cls || ''}" href="${c.href}" ${c.on ? 'aria-current="true"' : ''}><span class="site-card-ic" aria-hidden="true">${c.ic}</span><span class="site-card-name">${c.label}</span></a>`).join('');
   return `
+  <nav class="site-cards" aria-label="Avora sites"><div class="container">${sites}</div></nav>
   <header class="site-header ${darkTop ? 'on-dark-top' : ''}">
     <div class="container nav">
       <a href="index.html" class="brand" aria-label="Avora Brands home">${logoSVG()}</a>
       <nav aria-label="Main"><ul class="nav-links">${links}</ul></nav>
       <div class="nav-cta">
         <a class="btn btn--gold btn--sm" href="contact.html">Get a quote ${I.arrow}</a>
+        <button class="site-switch" type="button" aria-expanded="false" aria-controls="site-panel" aria-label="Avora sites"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg><span>${{ bsetup: 'Setup', kids: 'Kids' }[page] || 'Brands'}</span></button>
         <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
       </div>
+      <div class="site-panel" id="site-panel">${sites}</div>
     </div>
   </header>
   <div class="drawer" aria-hidden="true">
@@ -157,13 +167,21 @@ $$('[data-faces]').forEach(el => { const all = [...TEAM.cofounders, ...TEAM.team
 renderIcons(); renderWaLinks();
 
 /* header state */
-const hdr = $('.site-header'), mcta = $('.m-cta');
+const hdr = $('.site-header'), mcta = $('.m-cta'), cards = $('.site-cards');
 const onScroll = () => {
   const y = scrollY;
-  hdr?.classList.toggle('is-scrolled', y > 30);
+  hdr?.classList.toggle('is-scrolled', y > 30 + (cards?.offsetHeight || 0));
   mcta?.classList.toggle('show', y > 500);
 };
 addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+/* site switcher (mobile) */
+const sw = $('.site-switch'), sp = $('.site-panel');
+const setSites = o => { sp.classList.toggle('open', o); sw.setAttribute('aria-expanded', o); };
+sw?.addEventListener('click', () => setSites(!sp.classList.contains('open')));
+document.addEventListener('click', e => { if (sp?.classList.contains('open') && !e.target.closest('.site-switch,.site-panel')) setSites(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && sp?.classList.contains('open')) { setSites(false); sw.focus(); } });
+addEventListener('pageshow', e => { if (e.persisted && sw) setSites(false); });
 
 /* drawer */
 const drawer = $('.drawer'), mb = $('.menu-btn');
