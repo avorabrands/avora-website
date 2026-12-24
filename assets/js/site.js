@@ -393,3 +393,9 @@ document.querySelectorAll('[data-vs]').forEach(v => {
   }), { threshold: .5 });
   io2.observe(v);
 });
+
+/* ---------- Christmas theme: switches itself off after 31 December 2026. Not on payment or certificate pages ---------- */
+if (Date.now() < Date.parse('2027-01-01T00:00:00+05:30') && !['pay', 'verify'].includes(page)) {
+  document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="/assets/css/christmas.css">');
+  document.body.append(Object.assign(document.createElement('script'), { src: '/assets/js/christmas.js' }));
+}
