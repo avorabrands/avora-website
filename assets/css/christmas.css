@@ -14,28 +14,22 @@
 .xmas-snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
 /* Santa's sleigh: flies left to right under the lights */
 .xmas-sky{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
-.sleigh{position:absolute;left:0;top:108px;width:540px;transform:translateX(-110%);will-change:transform}
-.sleigh svg{display:block;width:100%;height:auto;overflow:visible}
+.sleigh{position:absolute;left:0;top:104px;width:clamp(240px,23.5vw,330px);transform:translateX(-110%);will-change:transform}
+.sleigh img{display:block;width:100%;height:auto}
+.sleigh-trail{position:absolute;right:97%;top:58%;width:66%;height:auto;overflow:visible}
 .sleigh-bob{position:relative;animation:sleighBob 3.4s ease-in-out infinite}
-@keyframes sleighBob{0%,100%{transform:translateY(-3px) rotate(-2.5deg)}50%{transform:translateY(5px) rotate(-1deg)}}
-.deer{animation:deerRun .9s ease-in-out infinite alternate}
-.deer.late,.deer.late .leg-f,.deer.late .leg-b{animation-delay:-.45s}
-@keyframes deerRun{to{transform:translateY(-3px)}}
-.leg-f{transform-origin:62px 57px;animation:legF .9s ease-in-out infinite alternate}
-.leg-b{transform-origin:27px 57px;animation:legB .9s ease-in-out infinite alternate}
-@keyframes legF{to{transform:rotate(26deg)}}
-@keyframes legB{to{transform:rotate(-26deg)}}
+@keyframes sleighBob{0%,100%{transform:translateY(-4px) rotate(-2.5deg)}50%{transform:translateY(5px) rotate(1.5deg)}}
 .spark{animation:spark 1.6s ease-in-out infinite}
 @keyframes spark{50%{opacity:.15}}
-.santa-arm{transform-origin:76px 62px;transform:rotate(-62deg);transition:transform .35s}
-.sleigh.hi .santa-arm{animation:santaWave .45s ease-in-out infinite alternate}
-@keyframes santaWave{from{transform:rotate(-16deg)}to{transform:rotate(10deg)}}
-.santa-hi{position:absolute;left:43%;top:100%;margin-top:-4px;padding:10px 18px;border-radius:16px;background:#fff;color:#0A1B36;font:700 17px/1.3 var(--font-head);white-space:nowrap;box-shadow:0 14px 30px -10px rgba(2,8,23,.6);opacity:0;transform:translate(-30%,8px) scale(.85);transform-origin:30% 0;transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+/* a happy little rock while he says hi */
+.sleigh.hi img{animation:santaHi .6s ease-in-out infinite alternate}
+@keyframes santaHi{from{transform:rotate(-2deg)}to{transform:rotate(3deg) translateY(-3px)}}
+.santa-hi{position:absolute;left:46%;top:100%;margin-top:4px;padding:10px 18px;border-radius:16px;background:#fff;color:#0A1B36;font:700 17px/1.3 var(--font-head);white-space:nowrap;box-shadow:0 14px 30px -10px rgba(2,8,23,.6);opacity:0;transform:translate(-30%,8px) scale(.85);transform-origin:30% 0;transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
 .santa-hi::before{content:"";position:absolute;left:30%;top:-6px;width:14px;height:14px;margin-left:-7px;background:inherit;border-radius:3px;transform:rotate(45deg)}
 .sleigh.hi .santa-hi{opacity:1;transform:translate(-30%,0)}
 @media (max-width:1000px){
-  .sleigh{width:min(430px,96vw);top:94px}
-  .xmas .hero-grid{margin-top:88px}
-  .santa-hi{font-size:15px;padding:8px 14px}
+  .sleigh{width:clamp(180px,30vw,240px);top:98px}
+  .xmas .hero-grid{margin-top:124px}
+  .santa-hi{left:40%;font-size:15px;padding:8px 14px}
 }
-@media (prefers-reduced-motion:reduce){.xmas-lights i,.sleigh-bob,.deer,.leg-f,.leg-b,.spark{animation:none}}
+@media (prefers-reduced-motion:reduce){.xmas-lights i,.sleigh-bob,.sleigh img,.spark{animation:none}}
