@@ -201,6 +201,10 @@ window.TEAM = {
 };
 
 window.REVIEWS = [
+  { name: 'Lasya Priya', text: 'We had a great experience with Avora Brands while working on our website. The team understood our requirements well and created a website that looks clean, professional, and easy to navigate. Communication was smooth throughout the process, and we\'re happy with the outcome.', color: '#0E7FB8' },
+  { name: 'Jaya Kumar', text: 'We approached Avora Brands for packaging design and were really impressed with their creativity. They gave our products a much better visual appeal and paid attention to even the smallest details. Great team to work with!', color: '#C2571A' },
+  { name: 'Nandini Arava', text: 'Avora Brands did a wonderful job bringing our brand vision to life. Their creative approach, attention to detail, and understanding of what we wanted really stood out. The final branding came out beautifully, and the overall experience was great.', color: '#B8347F' },
+  { name: 'Mobeena', text: 'Had a great experience visiting Avora Brands! The atmosphere was welcoming, the team was friendly and professional, and everything was well organized. Really impressed with their work. Wishing the entire team great success..', color: '#4B5BD0' },
   { name: 'Janagam Hemu', text: 'Very satisfied with Avora Brands. Great communication, professional service, and outstanding quality. The entire process was smooth and hassle-free. Would definitely recommend them to others.', color: '#E2475B' },
   { name: 'Devarakonda Janardhan', text: 'Great experience with Avora Brands. Professional team and quality work. Highly recommended.', color: '#2F6FD6' },
   { name: 'Sanjay K', text: 'I really liked the website\'s design and smooth user experience. It reflects professionalism and creativity. Wishing the Avora Brands team great success in helping businesses build strong digital identities.', color: '#7A4DD8' },

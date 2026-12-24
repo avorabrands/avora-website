@@ -32,6 +32,8 @@ const I = {
   mail2: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 7 9 6.5L21 7"/></svg>',
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
   pen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19 7-7 3 3-7 7-3-3z"/><path d="m18 13-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="m2 2 7.6 7.6"/><circle cx="11" cy="11" r="2"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l1 13H4z"/><path d="M8.5 11V7a3.5 3.5 0 0 1 7 0v4"/></svg>',
   printer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/><path d="M18 12h.01"/></svg>',
   gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
   spark: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.4 4.6 2.4 7.6 6 9-3.6 1.4-5.6 4.4-6 9-.4-4.6-2.4-7.6-6-9 3.6-1.4 5.6-4.4 6-9z"/></svg>',
@@ -56,9 +58,8 @@ function header() {
   const links = NAV.map(n => n.mega
     ? `<li><button aria-haspopup="true" ${['design', 'print', 'growth', 'kids', 'bsetup'].includes(page) ? 'aria-current="page"' : ''}>Services ${I.chev}</button>
         <div class="mega" role="menu">
-          <a class="mega-wide" href="business-setup"><span class="ic">${I.shield}</span><span><strong>Business Setup <em class="new-tag">New</em></strong><small>Registrations, GST, FSSAI and licences, coordinated in one place</small></span></a>
+          <a href="business-setup"><span class="ic">${I.shield}</span><span><strong>Business Setup <em class="new-tag">New</em></strong><small>Registrations, GST, FSSAI and licences, coordinated in one place</small></span></a>
           <a href="design.html"><span class="ic">${I.pen}</span><span><strong>Design Studio</strong><small>Branding, websites, apps, social & packaging design</small></span></a>
-          <a href="https://print.avorabrands.in"><span class="ic gold">${I.printer}</span><span><strong>Print & Merch</strong><small>Visiting cards, apparel, packaging, signage, delivered</small></span></a>
           <a href="growth.html"><span class="ic">${I.spark}</span><span><strong>Growth Plans</strong><small>Monthly posts, reels, shoots & ads to grow your business</small></span></a>
           <a href="kids.html"><span class="ic kids">${I.palette}</span><span><strong>Avora Kids <em class="new-tag">New</em></strong><small>Creative kits, folk art & gifts made from kids' imagination</small></span></a>
         </div></li>`
@@ -69,8 +70,7 @@ function header() {
       <a href="index.html" class="brand" aria-label="Avora Brands home">${logoSVG()}</a>
       <nav aria-label="Main"><ul class="nav-links">${links}</ul></nav>
       <div class="nav-cta">
-        <a class="btn btn--print btn--sm" href="https://print.avorabrands.in" aria-label="Avora Print">${I.printer}<span><span class="full">Avora </span>Print</span></a>
-        <a class="btn btn--gold btn--sm" href="contact.html">Get a quote ${I.arrow}</a>
+        <a class="btn btn--print btn--sm" href="https://print.avorabrands.in" aria-label="Shop Avora Print">${I.bag}<span class="lbl">Shop <span class="full">Avora </span><span class="prt">Print</span></span>${I.arrow}</a>
         <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><span></span></button>
       </div>
     </div>
@@ -81,7 +81,6 @@ function header() {
       <a href="index.html">Home</a>
       <a href="business-setup">Business Setup <small>NEW</small></a>
       <a href="design.html">Design Studio</a>
-      <a href="https://print.avorabrands.in">Print & Merch</a>
       <a href="growth.html">Growth Plans</a>
       <a href="kids.html">Avora Kids <small>NEW</small></a>
       <a href="work.html">Work</a>
@@ -151,9 +150,8 @@ $$('[data-work]').forEach(el => {
   /* Home and Design sliders: short text that fits two lines */
   el.innerHTML = list.map((p, i) => workCard(el.dataset.work === 'featured' && p.short ? { ...p, summary: p.short } : p, i)).join('');
 });
-$$('[data-reviews]').forEach(el => el.innerHTML = REVIEWS.map((r, i) => `<figure class="rv-card reveal" style="--d:${i * .08}s">
-  <figcaption class="rv-who"><span class="av" style="background:${r.color}" aria-hidden="true">${r.name[0]}</span><span><b>${r.name}</b><span class="stars-5" role="img" aria-label="5 out of 5 stars">★★★★★</span></span></figcaption>
-  <blockquote>${r.text}</blockquote></figure>`).join(''));
+$$('[data-reviews]').forEach(el => el.innerHTML = REVIEWS.map(r => `<figure class="rv-card"><blockquote>${r.text}</blockquote>
+  <figcaption class="rv-who"><span class="av" style="background:${r.color}" aria-hidden="true">${r.name[0]}</span><b>${r.name}</b></figcaption></figure>`).join(''));
 $$('[data-faces]').forEach(el => { const all = [...TEAM.cofounders, ...TEAM.team]; el.innerHTML = all.slice(0, 4).map(m => `<img src="${m.img}" alt="${m.name}" title="${m.name}, ${m.role}" loading="lazy">`).join('') + (all.length > 4 ? `<a class="face-more" href="about.html" aria-label="Meet ${all.length - 4} more team members">${all.length - 4}+</a>` : ''); });
 renderIcons(); renderWaLinks();
 
@@ -224,7 +222,8 @@ $$('[data-scroller]').forEach(s => {
   s.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 5) { moved = true; s.classList.add('dragging'); } s.scrollLeft = sl - dx; });
   s.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
   const nav = $(`[data-scroller-nav="${s.id}"]`);
-  if (nav) { const [p, n] = $$('button', nav); const w = () => s.querySelector('.work-card')?.offsetWidth + 22 || 400; p.onclick = () => s.scrollBy({ left: -w(), behavior: 'smooth' }); n.onclick = () => s.scrollBy({ left: w(), behavior: 'smooth' }); }
+  if (nav) { const [p, n] = $$('button', nav); const w = () => s.querySelector('.work-card,.rv-card')?.offsetWidth + 22 || 400; p.onclick = () => s.scrollBy({ left: -w(), behavior: 'smooth' }); n.onclick = () => s.scrollBy({ left: w(), behavior: 'smooth' });
+    if (s.id === 'rvList') { const ends = () => { p.disabled = s.scrollLeft < 8; n.disabled = s.scrollLeft > s.scrollWidth - s.clientWidth - 8; }; s.addEventListener('scroll', ends, { passive: true }); addEventListener('resize', ends); ends(); } }
 });
 
 /* ---------- email through Web3Forms. Throws if it was not accepted ---------- */
