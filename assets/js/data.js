@@ -269,6 +269,8 @@ window.POSTS = [
  }
 ];
 
+/* Internships closed on 24 December 2026: careers.html does not show these.
+   To reopen, restore the roles, programme and apply sections of careers.html from git (commit 6d1a0df). */
 window.JOBS = [
   { title: 'Graphic Design Intern', dur: '2–3 months', exp: 'Students & freshers', tools: 'Illustrator, Photoshop', where: 'Remote · India' },
   { title: 'UI/UX Design Intern', dur: '2–3 months', exp: 'Students & freshers', tools: 'Figma, prototyping', where: 'Remote · India' },
