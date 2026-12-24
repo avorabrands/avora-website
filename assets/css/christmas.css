@@ -10,15 +10,30 @@
 .xmas .site-header .brand::before{content:"";position:absolute;z-index:1;left:20px;top:-9px;width:26px;height:20px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 30%22%3E%3Cpath d=%22M6 23Q9 4 23 3q10 1 13 14-7-4-9-2 3 4 3 8z%22 fill=%22%23D3202B%22/%3E%3Crect x=%222%22 y=%2220%22 width=%2231%22 height=%228%22 rx=%224%22 fill=%22%23fff%22 stroke=%22%23C9D6E6%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2235.500%22 cy=%2218%22 r=%224%22 fill=%22%23fff%22 stroke=%22%23C9D6E6%22 stroke-width=%22.8%22/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(8deg);pointer-events:none}
 
 .xmas-snow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.santa{position:absolute;z-index:4;left:-128px;bottom:-14px;width:172px;height:auto;pointer-events:none;filter:drop-shadow(0 14px 22px rgba(2,8,23,.4))}
-.santa-arm{transform-origin:150px 152px;animation:santaWave 1.5s ease-in-out infinite alternate}
-@keyframes santaWave{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
-@media (min-width:1001px) and (max-width:1240px){.santa{width:112px;left:-88px;bottom:-10px}}
+/* Santa's sleigh: flies left to right under the lights */
+.xmas-sky{position:absolute;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.sleigh{position:absolute;left:0;top:108px;width:540px;transform:translateX(-110%);will-change:transform}
+.sleigh svg{display:block;width:100%;height:auto;overflow:visible}
+.sleigh-bob{position:relative;animation:sleighBob 3.4s ease-in-out infinite}
+@keyframes sleighBob{0%,100%{transform:translateY(-3px) rotate(-2.5deg)}50%{transform:translateY(5px) rotate(-1deg)}}
+.deer{animation:deerRun .9s ease-in-out infinite alternate}
+.deer.late,.deer.late .leg-f,.deer.late .leg-b{animation-delay:-.45s}
+@keyframes deerRun{to{transform:translateY(-3px)}}
+.leg-f{transform-origin:62px 57px;animation:legF .9s ease-in-out infinite alternate}
+.leg-b{transform-origin:27px 57px;animation:legB .9s ease-in-out infinite alternate}
+@keyframes legF{to{transform:rotate(26deg)}}
+@keyframes legB{to{transform:rotate(-26deg)}}
+.spark{animation:spark 1.6s ease-in-out infinite}
+@keyframes spark{50%{opacity:.15}}
+.santa-arm{transform-origin:76px 62px;transform:rotate(-62deg);transition:transform .35s}
+.sleigh.hi .santa-arm{animation:santaWave .45s ease-in-out infinite alternate}
+@keyframes santaWave{from{transform:rotate(-16deg)}to{transform:rotate(10deg)}}
+.santa-hi{position:absolute;left:43%;top:100%;margin-top:-4px;padding:10px 18px;border-radius:16px;background:#fff;color:#0A1B36;font:700 17px/1.3 var(--font-head);white-space:nowrap;box-shadow:0 14px 30px -10px rgba(2,8,23,.6);opacity:0;transform:translate(-30%,8px) scale(.85);transform-origin:30% 0;transition:opacity .25s,transform .35s cubic-bezier(.3,1.5,.5,1)}
+.santa-hi::before{content:"";position:absolute;left:30%;top:-6px;width:14px;height:14px;margin-left:-7px;background:inherit;border-radius:3px;transform:rotate(45deg)}
+.sleigh.hi .santa-hi{opacity:1;transform:translate(-30%,0)}
 @media (max-width:1000px){
-  .xmas .hero-grid{margin-top:20px}
-  /* stacked layout: Santa looks out from behind the top of the picture */
-  .xmas .hero-visual{margin-top:84px}
-  .xmas .hero-visual .arch{position:relative;z-index:1}
-  .santa{z-index:0;left:50%;bottom:auto;top:-112px;width:150px;margin-left:-75px}
+  .sleigh{width:min(430px,96vw);top:94px}
+  .xmas .hero-grid{margin-top:88px}
+  .santa-hi{font-size:15px;padding:8px 14px}
 }
-@media (prefers-reduced-motion:reduce){.xmas-lights i,.santa-arm{animation:none}}
+@media (prefers-reduced-motion:reduce){.xmas-lights i,.sleigh-bob,.deer,.leg-f,.leg-b,.spark{animation:none}}
