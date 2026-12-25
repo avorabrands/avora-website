@@ -332,5 +332,21 @@ window.CERTIFICATES = [
     signatories: [
       { name: 'Praveen Devarakonda', title: 'Co Founder & Technical Lead' }
     ]
+  },
+  {
+    id: 'AVORA-GAI-2026-001',
+    aliases: ['AB-GAI-001'],
+    status: 'in-progress',
+    verifyOn: '2027-04-21',
+    name: 'Bokolla Harika',
+    role: 'Generative AI Intern',
+    institution: 'Viswam Engineering College',
+    from: '21 December 2026',
+    to: '21 April 2027',
+    issued: '21 April 2027',
+    focus: 'Prompt engineering, AI-assisted content creation and workflow automation',
+    signatories: [
+      { name: 'Praveen Devarakonda', title: 'Co Founder & Technical Lead' }
+    ]
   }
 ];
